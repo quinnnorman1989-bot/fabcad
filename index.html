@@ -60,14 +60,26 @@
       .browse-field select:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
       .browse-status{ color:var(--muted); font-size:14px; margin:0 0 12px; }
       .browse-status:empty{ display:none; }
-      .cat-list{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+      .cat-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:8px; margin-bottom:14px; scroll-margin-top:140px; }
       .cat-list[hidden]{ display:none; }
       .cat-btn{
         appearance:none; border:1px solid var(--line); background:var(--panel); color:var(--ink);
-        font:inherit; font-weight:600; font-size:15px; padding:10px 16px; border-radius:999px; cursor:pointer; min-height:44px;
+        font:inherit; text-align:left; padding:12px 14px; border-radius:10px; cursor:pointer; min-height:58px; width:100%;
+        display:flex; align-items:center; justify-content:space-between; gap:8px;
       }
       .cat-btn:hover{ border-color:var(--ink); }
-      .cat-btn .cat-count{ color:var(--muted); font-weight:400; font-size:13.5px; margin-left:6px; }
+      .cat-btn[aria-pressed="true"]{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+      .cat-btn .cat-name{ display:block; font-weight:600; font-size:15.5px; line-height:1.25; }
+      .cat-btn .cat-count{ display:block; color:var(--muted); font-weight:400; font-size:13px; margin-top:2px; }
+      .cat-btn[aria-pressed="true"] .cat-count{ color:var(--bg); opacity:.75; }
+      .cat-btn .cat-arrow{ font-size:20px; line-height:1; color:var(--muted); flex:none; }
+      .cat-btn[aria-pressed="true"] .cat-arrow{ color:var(--bg); }
+      .cat-open{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-bottom:12px; scroll-margin-top:140px; }
+      .cat-open[hidden]{ display:none; }
+      .cat-open h3{ margin:0; font-size:17px; }
+      .cat-open .cat-open-count{ color:var(--muted); font-weight:400; font-size:14px; margin-left:8px; }
+      .cat-back{ appearance:none; border:1px solid var(--line); background:var(--panel); color:var(--ink); font:inherit; font-weight:600; font-size:14px; padding:8px 13px; border-radius:8px; cursor:pointer; min-height:40px; }
+      .cat-back:hover{ border-color:var(--ink); }
 
       .workspace{ display:grid; grid-template-columns:340px 1fr; gap:14px; align-items:start; }
       @media (max-width:820px){ .workspace{ grid-template-columns:1fr; } }
@@ -552,6 +564,10 @@
       </div>
       <p class="browse-status" id="browse-status" aria-live="polite"></p>
       <div class="cat-list" id="cat-list" role="group" aria-label="Browse part makers by category"></div>
+      <div class="cat-open" id="cat-open" hidden>
+        <h3><span id="cat-open-name"></span><span class="cat-open-count" id="cat-open-count"></span></h3>
+        <button type="button" class="cat-back" id="cat-back">&larr; All categories</button>
+      </div>
 
       <div class="tabs" role="group" aria-label="Choose a part to make">
         <button class="tab" data-tab="reducer" aria-pressed="true">Dust-collection reducer</button>
@@ -32500,12 +32516,16 @@ setTimeout(resize, 60);
 <script>
 /* ================= Maker browsing: search + categories =================
    The 500 maker tabs are no longer all shown at once. With no search text
-   and no category picked, only the category list shows; typing in the
-   search box filters the maker tabs by name as you type, and picking a
-   category shows only that category's makers. Filtering only hides or
-   shows the existing tab buttons — clicking one still runs the same
-   selectPart() switch as before, so every maker's panel, 3D preview,
-   measurements, and print checks work exactly as they did. Every maker is in exactly one
+   and no category picked, only the category list shows. Categories open
+   like sections of their own: tapping a category card (or picking it in
+   the dropdown) opens that category under a header naming it, showing
+   only its makers, with an "All categories" button to go back; the
+   category cards stay visible the whole time so another category is
+   always one tap away. Typing in the search box filters the maker tabs
+   by name as you type. Filtering only hides or shows the existing tab
+   buttons — clicking one still runs the same selectPart() switch as
+   before, so every maker's panel, 3D preview, measurements, and print
+   checks work exactly as they did. Every maker is in exactly one
    category (MAKER_CATS below). */
 (function(){
   var MAKER_CAT_LIST = [
@@ -32884,35 +32904,75 @@ setTimeout(resize, 60);
   var catEl = document.getElementById("maker-category");
   var statusEl = document.getElementById("browse-status");
   var catListEl = document.getElementById("cat-list");
+  var openEl = document.getElementById("cat-open");
+  var openNameEl = document.getElementById("cat-open-name");
+  var openCountEl = document.getElementById("cat-open-count");
+  var backBtn = document.getElementById("cat-back");
   var tabsEl = document.querySelector(".tabs");
   if(!searchEl || !catEl || !tabsEl) return;
   var tabs = Array.prototype.slice.call(tabsEl.querySelectorAll(".tab"));
   var total = tabs.length;
 
-  /* Category picker buttons (name + maker count), shown when browsing. */
+  /* Category cards (name + maker count). The list stays on screen the
+     whole time: tapping a card opens that category below it, tapping the
+     open category's card again (or the "All categories" button in the
+     open-category header) closes it. */
   var counts = {};
   tabs.forEach(function(t){
     var c = MAKER_CATS[t.getAttribute("data-tab")];
     if(c) counts[c] = (counts[c] || 0) + 1;
   });
+  var catBtns = [];
   MAKER_CAT_LIST.forEach(function(pair){
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "cat-btn";
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("data-cat", pair[0]);
+    var textWrap = document.createElement("span");
     var name = document.createElement("span");
+    name.className = "cat-name";
     name.textContent = pair[1];
     var count = document.createElement("span");
     count.className = "cat-count";
     count.textContent = (counts[pair[0]] || 0) + " makers";
-    btn.appendChild(name);
-    btn.appendChild(count);
+    textWrap.appendChild(name);
+    textWrap.appendChild(count);
+    var arrow = document.createElement("span");
+    arrow.className = "cat-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "\u203A";
+    btn.appendChild(textWrap);
+    btn.appendChild(arrow);
     btn.addEventListener("click", function(){
-      catEl.value = pair[0];
-      searchEl.value = "";
-      applyFilter();
+      if(catEl.value === pair[0] && !searchEl.value.trim()){
+        closeCategory();
+      } else {
+        openCategory(pair[0], true);
+      }
     });
+    catBtns.push(btn);
     catListEl.appendChild(btn);
   });
+
+  /* Open a category: set the dropdown to match, clear any search text,
+     show that category's makers, and bring the open-category header
+     (and the makers under it) into view. */
+  function openCategory(key, scroll){
+    catEl.value = key;
+    searchEl.value = "";
+    applyFilter();
+    if(scroll && openEl){
+      setTimeout(function(){ openEl.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
+    }
+  }
+  function closeCategory(){
+    catEl.value = "";
+    searchEl.value = "";
+    applyFilter();
+    catListEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  if(backBtn) backBtn.addEventListener("click", closeCategory);
 
   function catName(key){
     for(var i = 0; i < MAKER_CAT_LIST.length; i++){
@@ -32969,11 +33029,16 @@ setTimeout(resize, 60);
     var qTokens = tokensOf(q);
     var cat = catEl.value;
     var browsing = !qNorm && !cat;
-    catListEl.hidden = !browsing;
     tabsEl.hidden = browsing;
     if(dbJump) dbJump.hidden = !!qNorm;
+    /* The category list never hides: the open category's card stays
+       highlighted, and every other category stays one tap away. */
+    catBtns.forEach(function(b){
+      b.setAttribute("aria-pressed", (!qNorm && b.getAttribute("data-cat") === cat) ? "true" : "false");
+    });
     if(browsing){
-      statusEl.textContent = total + " part makers in " + MAKER_CAT_LIST.length + " categories — pick a category below, or search by name.";
+      if(openEl) openEl.hidden = true;
+      statusEl.textContent = total + " part makers in " + MAKER_CAT_LIST.length + " categories — tap a category to open it, or search by name.";
       return;
     }
     var shown = 0;
@@ -32984,6 +33049,19 @@ setTimeout(resize, 60);
       t.hidden = !show;
       if(show) shown++;
     });
+    /* Open-category header: names the category being viewed and how
+       many makers it holds, with a way back to the full list. Shown
+       whenever a category is open (a search clears the category, so a
+       search never shows it). */
+    if(openEl){
+      if(cat && !qNorm){
+        openNameEl.textContent = catName(cat);
+        openCountEl.textContent = shown + (shown === 1 ? " maker" : " makers");
+        openEl.hidden = false;
+      } else {
+        openEl.hidden = true;
+      }
+    }
     if(shown === 0){
       statusEl.textContent = "No makers match" + (q ? " \u201C" + searchEl.value.trim() + "\u201D" : "") + (cat ? " in " + catName(cat) : "") + ". Try a different search or category.";
     } else {
@@ -33004,8 +33082,12 @@ setTimeout(resize, 60);
     applyFilter();
   });
   catEl.addEventListener("change", function(){
-    if(catEl.value && searchEl.value.trim()) searchEl.value = "";
-    applyFilter();
+    if(catEl.value){
+      openCategory(catEl.value, true);
+    } else {
+      if(searchEl.value.trim()) searchEl.value = "";
+      applyFilter();
+    }
   });
   applyFilter();
 })();
