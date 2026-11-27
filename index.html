@@ -13415,7 +13415,16 @@ document.querySelectorAll("[data-preset]").forEach(function(btn){
    its fields, and rebuild the 3D preview from that maker's own
    geometry. (The size list used to fire a synthetic .click() on the
    tab button and scroll to the workspace; if that click did not land,
-   the page scrolled up to the 3D view but the part never changed.) */
+   the page scrolled up to the 3D view but the part never changed.)
+   The tab strip uses ONE delegated click listener on the strip itself
+   instead of a listener per button, so every tab — top or bottom of
+   the list, shown by search or by category — routes through
+   selectPart(); no individual button can be left unwired. And after
+   the rebuild, selectPart() brings the 3D view to the user: on a
+   phone the preview sits below the maker's fields, so a tap on a
+   maker lower in the list changed a part the user could not see
+   change. Landing on the stage makes the new product the thing on
+   screen, the same landing the "Use in …" buttons already used. */
 function selectPart(gen){
   if(ALL_GENS.indexOf(gen) === -1) return;
   state.active = gen;
@@ -13425,17 +13434,30 @@ function selectPart(gen){
   ALL_GENS.forEach(function(g){
     document.getElementById("panel-" + g).hidden = g !== gen;
   });
-  syncPanel(gen);
+  /* Field sync must never abort the switch: if it hiccups, the panel
+     still shows and the preview still rebuilds below — the old part
+     must never be left sitting in the 3D view for the new maker. */
+  try { syncPanel(gen); } catch(err) {}
   userTouched = false;
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches) autoSpin = true;
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reducedMotion) autoSpin = true;
   rebuild();
   resize();
+  var stage = document.querySelector(".stage");
+  if(stage){
+    var r = stage.getBoundingClientRect();
+    var inView = r.top >= -8 && r.top < window.innerHeight * 0.5;
+    if(!inView) stage.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+  }
 }
-document.querySelectorAll(".tab").forEach(function(tab){
-  tab.addEventListener("click", function(){
+var tabsStrip = document.querySelector(".tabs");
+if(tabsStrip){
+  tabsStrip.addEventListener("click", function(e){
+    var tab = e.target && e.target.closest ? e.target.closest(".tab") : null;
+    if(!tab || !tabsStrip.contains(tab)) return;
     selectPart(tab.getAttribute("data-tab"));
   });
-});
+}
 
 /* ================= Automotive database =================
    REAL = factory spec or published spec, checked against a named source.
