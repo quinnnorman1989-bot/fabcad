@@ -192,7 +192,7 @@
       .step-note p:last-child{ margin-bottom:0; }
       .step-note code{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:13px; color:var(--ink); }
 
-      /* Pay button — placeholder until Stripe checkout is wired up */
+      /* Pay button — live Stripe checkout link */
       .btn-pay{
         display:block; width:100%; margin-top:14px; text-align:center; appearance:none;
         border:1px dashed var(--line); background:var(--panel2); color:var(--muted);
@@ -220,6 +220,12 @@
         display:block; width:100%; appearance:none; border:1px dashed var(--line);
         background:var(--panel); color:var(--muted); font:inherit; font-weight:600;
         font-size:14px; padding:11px 12px; border-radius:8px; cursor:not-allowed; min-height:44px;
+      }
+      /* Live Stripe checkout links look like the main download button */
+      a.pay-btn, a.btn-pay{
+        display:block; width:100%; text-align:center; text-decoration:none;
+        border:none; background:var(--accent); color:var(--accent-ink);
+        font:inherit; font-weight:700; font-size:14px; padding:11px 12px; border-radius:8px; cursor:pointer; min-height:44px;
       }
       .paywall-status{ font-size:14px; margin:12px 0 0; }
       .paywall-status:empty{ display:none; }
@@ -249,6 +255,10 @@
       .todo-list li:last-child{ border-bottom:none; }
       .todo-box{
         flex:0 0 auto; width:18px; height:18px; border:2px solid var(--muted); border-radius:4px; margin-top:2px;
+      }
+      .todo-box.done{
+        background:var(--accent); border-color:var(--accent); color:var(--accent-ink);
+        font-size:13px; font-weight:700; line-height:15px; text-align:center;
       }
       .todo-list .todo-detail{ display:block; color:var(--muted); font-size:13.5px; margin-top:2px; }
 
@@ -518,7 +528,7 @@
       <header class="site-header">
       <h1>FabCAD</h1>
       <p class="tagline">Custom 3D print parts — made to your exact size.</p>
-      <p class="lede">Custom 3D-printed parts that actually fit your vehicle. Pick one of the 500 part makers, type in your measurements in millimetres, and watch the part change as you go. The 3D preview, measurements, print notes, and print checks are <strong>free for every maker</strong>. The STL file itself is a paid export — <strong>$5 for a single file, or $19/month for unlimited exports</strong> — and stays locked until you sign in with Google and pay through Stripe. Or start from your truck or car in the size list below and it fills in the numbers for you.</p>
+      <p class="lede">Custom 3D-printed parts that actually fit your vehicle. Pick one of the 500 part makers, type in your measurements in millimetres, and watch the part change as you go. The 3D preview, measurements, print notes, and print checks are <strong>free for every maker</strong>. The STL file itself is a paid export — <strong>$5 for a single file, or $19/month for unlimited exports</strong> — and stays locked until payment is confirmed through Stripe. Or start from your truck or car in the size list below and it fills in the numbers for you.</p>
       </header>
       <nav class="top-nav" aria-label="Page sections">
         <a href="#" id="nav-home">← FabCAD home</a>
@@ -15348,29 +15358,29 @@
             <button class="btn-stl" id="btnStl" type="button">Download STL — locked</button>
             <button class="btn-step" disabled title="That file type is not available yet">STEP file — coming soon</button>
           </div>
-          <p class="export-note"><strong>Free to look, paid to download.</strong> The 3D preview above, the measurements, the print note in each maker, and the print checks are all free — use them as much as you like, for every maker. The STL file itself (the file 3D printers use, sizes in millimetres, one solid part) is a paid export, so no file is made or downloaded until you have signed in with Google and Stripe has confirmed your payment. Check the fit against your hose, pipe, or bolt pattern in the preview before you buy.</p>
+          <p class="export-note"><strong>Free to look, paid to download.</strong> The 3D preview above, the measurements, the print note in each maker, and the print checks are all free — use them as much as you like, for every maker. The STL file itself (the file 3D printers use, sizes in millimetres, one solid part) is a paid export, so no file is made or downloaded until Stripe has confirmed your payment. Check the fit against your hose, pipe, or bolt pattern in the preview before you buy.</p>
           <div class="paywall" id="paywall">
             <h3>Unlock the STL download</h3>
-            <p class="pw-sub">Sign in with Google, then pay through Stripe. The download unlocks only after Stripe confirms your payment.</p>
+            <p class="pw-sub">Pay through Stripe — $5 for a single STL export, or $19/month for unlimited exports. The download unlocks only after Stripe confirms your payment.</p>
             <div class="pay-signin">
-              <button class="pay-btn" type="button" disabled>Sign in with Google — setup still needed</button>
+              <button class="pay-btn" type="button" disabled>Sign in with Google — not set up yet</button>
             </div>
             <div class="pay-options">
               <div class="pay-option">
                 <div class="pay-amt">$5</div>
                 <div class="pay-per">Single STL export · paid through Stripe</div>
                 <p>One part file, built from the numbers on screen for the maker you picked.</p>
-                <button class="pay-btn" type="button" disabled>Pay with Stripe — setup still needed, no download available</button>
+                <a class="pay-btn" href="https://buy.stripe.com/7sY14n7UKa7l5GWeYq2sM00" target="_blank" rel="noopener">Pay $5 with Stripe — single STL export</a>
               </div>
               <div class="pay-option">
                 <div class="pay-amt">$19<span>/month</span></div>
                 <div class="pay-per">Pass — unlimited exports · paid through Stripe</div>
                 <p>Download as many part files as you want, from any maker, while the pass is active.</p>
-                <button class="pay-btn" type="button" disabled>Pay with Stripe — setup still needed, no download available</button>
+                <a class="pay-btn" href="https://buy.stripe.com/9B6fZh6QGcftc5kcQi2sM01" target="_blank" rel="noopener">Subscribe $19/month with Stripe — unlimited exports</a>
               </div>
             </div>
             <p class="paywall-status" id="paywallStatus" aria-live="polite"></p>
-            <p class="paywall-note">Google sign-in and Stripe payment are not set up yet — there are no sign-in or checkout links on this page yet — so no download is available right now and nothing is charged. Until that setup is finished, the download stays locked for everyone.</p>
+            <p class="paywall-note">Stripe checkout is live. Google sign-in is not set up yet, and the download does not unlock automatically after payment — the STL file builder has to be put back in this page first. Keep your Stripe receipt; it is your proof of purchase.</p>
           </div>
           <div class="card step-note">
             <h3>What about STEP files?</h3>
@@ -15595,7 +15605,7 @@
 
       <section class="pricing page-section" id="pricing">
         <h2>Pricing</h2>
-        <p class="sub">Two ways to pay once Stripe checkout opens. You sign in with Google first, then pay through Stripe. No subscription traps — the pass is month to month.</p>
+        <p class="sub">Two ways to pay. Stripe checkout is live — no sign-in needed to pay. No subscription traps — the pass is month to month.</p>
         <div class="price-grid">
           <div class="price-card">
             <h3>Pay per part file</h3>
@@ -15606,7 +15616,7 @@
               <li>Pay only when you download a file</li>
               <li>Good for one-off parts</li>
             </ul>
-            <button class="btn-pay" disabled>Pay with Stripe — setup still needed, no download available</button>
+            <a class="btn-pay" href="https://buy.stripe.com/7sY14n7UKa7l5GWeYq2sM00" target="_blank" rel="noopener">Pay $5 with Stripe — single export</a>
           </div>
           <div class="price-card">
             <h3>Monthly pass</h3>
@@ -15617,11 +15627,11 @@
               <li>All part makers, including new ones added later</li>
               <li>Good if you are making lots of parts or fitting out a shop</li>
             </ul>
-            <button class="btn-pay" disabled>Pay with Stripe — setup still needed, no download available</button>
+            <a class="btn-pay" href="https://buy.stripe.com/9B6fZh6QGcftc5kcQi2sM01" target="_blank" rel="noopener">Subscribe $19/month with Stripe — unlimited exports</a>
           </div>
         </div>
-        <p class="store-link">Checkout will run through Stripe, after you sign in with Google. Neither is set up yet, so there is no checkout link to click today. Nothing is charged in this app, and this page never takes card details — Stripe handles the payment.</p>
-        <p class="fineprint">Google sign-in and Stripe payment are not set up yet, so no STL downloads are available right now — the preview, measurements, print notes, and print checks stay free. All dimensions are in millimetres. These part makers make simple, one-piece parts; they are not a replacement for checking load, heat, or pressure ratings on a real install.</p>
+        <p class="store-link">Checkout runs through Stripe. This page never takes card details — Stripe handles the payment and the receipt.</p>
+        <p class="fineprint">The STL download does not unlock automatically after payment yet — the file builder has to be put back in this page first — so keep your Stripe receipt. The preview, measurements, print notes, and print checks stay free. All dimensions are in millimetres. These part makers make simple, one-piece parts; they are not a replacement for checking load, heat, or pressure ratings on a real install.</p>
       </section>
 
       <section class="sell page-section">
@@ -15630,8 +15640,8 @@
         <div class="sell-grid">
           <div class="sell-card">
             <h3>Sign in with Google, pay with Stripe</h3>
-            <div class="payout-warn"><strong>Not set up yet.</strong> There is no Google sign-in and no Stripe checkout on this page yet — no sign-in and no Stripe products or payment links exist yet — so the buttons are placeholders that say so, and every STL download stays locked until the real setup is finished and tested.</div>
-            <p>The flow: <strong>1)</strong> you sign in with Google, so the page knows who bought what; <strong>2)</strong> you pay through Stripe — $5 for a single STL export, or $19/month for the unlimited pass; <strong>3)</strong> only after Stripe confirms the payment does the download unlock and build your file.</p>
+            <div class="payout-warn"><strong>Payments are live.</strong> Stripe checkout is live — the $5 single export and the $19/month pass are real products with real payment links. Google sign-in is not set up yet, and the download does not unlock automatically after payment — the STL file builder was removed from this page and has to be restored before a paid file can be delivered.</div>
+            <p>The flow: <strong>1)</strong> you pay through Stripe — $5 for a single STL export, or $19/month for the unlimited pass; <strong>2)</strong> Stripe confirms the payment and emails your receipt; <strong>3)</strong> the download unlocks once payment is confirmed — that last step is not built yet, so keep your receipt.</p>
             <p>This page never takes card details — Stripe handles the payment and the receipt. The unlock has to check the payment with Stripe, not just trust a button click, so a paid export cannot be opened up by refreshing the page or tapping around it.</p>
           </div>
           <div class="sell-card">
@@ -15639,7 +15649,7 @@
             <p>Every item on this list has to be done and pass before any download opens up:</p>
             <ul class="todo-list">
               <li><span class="todo-box" aria-hidden="true"></span><span>Set up Google sign-in<span class="todo-detail">Wire up sign-in with Google for FabCAD and confirm a visitor can sign in and back out.</span></span></li>
-              <li><span class="todo-box" aria-hidden="true"></span><span>Create the two Stripe payments<span class="todo-detail">A $5 one-time payment for a single STL export and a $19/month subscription for the pass, created in Stripe — real payments, no placeholder links.</span></span></li>
+              <li><span class="todo-box done" aria-hidden="true">✓</span><span>Create the two Stripe payments — done, live Nov 29, 2026<span class="todo-detail">A $5 one-time payment for a single STL export and a $19/month subscription for the pass, created in Stripe — real payments, live payment links on this page.</span></span></li>
               <li><span class="todo-box" aria-hidden="true"></span><span>Unlock only on a confirmed payment<span class="todo-detail">The download opens only after Stripe confirms the payment succeeded — and, for the pass, that the subscription is active — never on the click alone.</span></span></li>
               <li><span class="todo-box" aria-hidden="true"></span><span>Test the $5 purchase end-to-end<span class="todo-detail">Sign in with Google, pay with a real card through Stripe, and confirm the download unlocks and the file arrives.</span></span></li>
               <li><span class="todo-box" aria-hidden="true"></span><span>Test the $19 monthly pass<span class="todo-detail">Subscribe, confirm unlimited downloads work, then cancel and confirm the downloads lock again when the pass ends.</span></span></li>
@@ -30035,10 +30045,11 @@ canvas.addEventListener("wheel", function(e){
    Visitors can see everything for free: the 3D preview, measurements,
    print notes, and print checks all run without paying. The STL file
    itself is a paid export ($5 single / $19-per-month pass) and NO file
-   is built until payment is completed. Payment is not set up yet, so
-   there is deliberately no code path here that builds an STL file or
-   triggers a download of one — the old export code
-   was removed, not just hidden, and there is no save link in the page.
+   is built until payment is completed. Stripe payment links are live,
+   but the STL builder is still not back in this page, so there is
+   deliberately no code path here that builds an STL file or triggers
+   a download of one — the old export code was removed, not just hidden,
+   and there is no save link in the page.
    The free STL links further down are links out to other authors'
    pages and are unaffected. */
 function invalidateDownload(){
@@ -30054,7 +30065,7 @@ function exportSTL(){
   runValidation("Last run: just now, on the dimensions above — the checks are free. " + new Date().toLocaleTimeString("en-CA") + ".");
   var status = document.getElementById("paywallStatus");
   if(status){
-    status.innerHTML = "<strong>Download locked.</strong> Sign in with Google and pay through Stripe to unlock this STL — $5 for a single file or $19/month for unlimited exports. Sign-in and payment are not set up yet, so no download is available right now and no file was made. The preview, measurements, print notes, and checks above stay free.";
+    status.innerHTML = "<strong>Download locked.</strong> Pay through Stripe below to unlock this STL — $5 for a single file or $19/month for unlimited exports. Google sign-in is not set up yet and the download does not unlock automatically after payment yet, so no file was made. The preview, measurements, print notes, and checks above stay free.";
   }
   var wall = document.getElementById("paywall");
   if(wall) wall.scrollIntoView({ block: "nearest", behavior: "smooth" });
