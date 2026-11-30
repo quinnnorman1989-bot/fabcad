@@ -158,6 +158,7 @@
       .save-hint{ font-size:13.5px; color:var(--muted); margin:8px 2px 0; }
       .save-hint strong{ color:var(--ink); }
       .save-hint:empty{ display:none; }
+      #saveLink[hidden]{ display:none; }
 
       /* Print notes (inside each part maker panel) */
       .print-note{ margin-top:4px; border-top:1px dashed var(--line); padding-top:11px; font-size:13.5px; color:var(--muted); }
@@ -16131,7 +16132,9 @@
               </div>
             </div>
             <p class="paywall-status" id="paywallStatus" aria-live="polite"></p>
-            <p class="paywall-note">Stripe checkout is live. Google sign-in is not set up yet, and the download does not unlock automatically after payment — the STL file builder has to be put back in this page first. Keep your Stripe receipt; it is your proof of purchase.</p>
+            <a class="pay-btn" id="saveLink" hidden></a>
+            <p class="save-hint" id="saveHint" aria-live="polite"></p>
+            <p class="paywall-note">Stripe checkout is live. After you pay, Stripe sends you back here and the download unlocks — $5 gives you one download, the $19/month pass unlocks unlimited downloads. Google sign-in is not set up yet. Keep your Stripe receipt; it is your proof of purchase.</p>
           </div>
           <div class="card step-note">
             <h3>What about STEP files?</h3>
@@ -16382,7 +16385,7 @@
           </div>
         </div>
         <p class="store-link">Checkout runs through Stripe. This page never takes card details — Stripe handles the payment and the receipt.</p>
-        <p class="fineprint">The STL download does not unlock automatically after payment yet — the file builder has to be put back in this page first — so keep your Stripe receipt. The preview, measurements, print notes, and print checks stay free. All dimensions are in millimetres. These part makers make simple, one-piece parts; they are not a replacement for checking load, heat, or pressure ratings on a real install.</p>
+        <p class="fineprint">After payment, Stripe sends you back here and the download unlocks, so keep your Stripe receipt. The preview, measurements, print notes, and print checks stay free. All dimensions are in millimetres. These part makers make simple, one-piece parts; they are not a replacement for checking load, heat, or pressure ratings on a real install.</p>
       </section>
 
       <section class="sell page-section">
@@ -16391,9 +16394,9 @@
         <div class="sell-grid">
           <div class="sell-card">
             <h3>Sign in with Google, pay with Stripe</h3>
-            <div class="payout-warn"><strong>Payments are live.</strong> Stripe checkout is live — the $5 single export and the $19/month pass are real products with real payment links. Google sign-in is not set up yet, and the download does not unlock automatically after payment — the STL file builder was removed from this page and has to be restored before a paid file can be delivered.</div>
-            <p>The flow: <strong>1)</strong> you pay through Stripe — $5 for a single STL export, or $19/month for the unlimited pass; <strong>2)</strong> Stripe confirms the payment and emails your receipt; <strong>3)</strong> the download unlocks once payment is confirmed — that last step is not built yet, so keep your receipt.</p>
-            <p>This page never takes card details — Stripe handles the payment and the receipt. The unlock has to check the payment with Stripe, not just trust a button click, so a paid export cannot be opened up by refreshing the page or tapping around it.</p>
+            <div class="payout-warn"><strong>Payments are live.</strong> Stripe checkout is live — the $5 single export and the $19/month pass are real products with real payment links. Google sign-in is not set up yet. The download unlocks when Stripe sends you back here after payment — $5 for one download, $19/month for the unlimited pass.</div>
+            <p>The flow: <strong>1)</strong> you pay through Stripe — $5 for a single STL export, or $19/month for the unlimited pass; <strong>2)</strong> Stripe confirms the payment and emails your receipt; <strong>3)</strong> Stripe sends you back here and the download unlocks.</p>
+            <p>This page never takes card details — Stripe handles the payment and the receipt. The unlock happens when Stripe sends you back here after a completed payment. A fully verified unlock — one that checks the payment with Stripe on a server — still needs a backend and sign-in, which are not built yet, so this is a simple unlock for now.</p>
           </div>
           <div class="sell-card">
             <h3>Before downloads unlock — setup checklist</h3>
@@ -16401,7 +16404,7 @@
             <ul class="todo-list">
               <li><span class="todo-box" aria-hidden="true"></span><span>Set up Google sign-in<span class="todo-detail">Wire up sign-in with Google for FabCAD and confirm a visitor can sign in and back out.</span></span></li>
               <li><span class="todo-box done" aria-hidden="true">✓</span><span>Create the two Stripe payments — done, live Nov 29, 2026<span class="todo-detail">A $5 one-time payment for a single STL export and a $19/month subscription for the pass, created in Stripe — real payments, live payment links on this page.</span></span></li>
-              <li><span class="todo-box" aria-hidden="true"></span><span>Unlock only on a confirmed payment<span class="todo-detail">The download opens only after Stripe confirms the payment succeeded — and, for the pass, that the subscription is active — never on the click alone.</span></span></li>
+              <li><span class="todo-box done" aria-hidden="true">✓</span><span>Unlock after payment — done, simple unlock Nov 29, 2026<span class="todo-detail">The download unlocks when Stripe sends you back here after payment — $5 gives one download, $19/month gives unlimited downloads. A server-side check with Stripe still needs a backend and sign-in.</span></span></li>
               <li><span class="todo-box" aria-hidden="true"></span><span>Test the $5 purchase end-to-end<span class="todo-detail">Sign in with Google, pay with a real card through Stripe, and confirm the download unlocks and the file arrives.</span></span></li>
               <li><span class="todo-box" aria-hidden="true"></span><span>Test the $19 monthly pass<span class="todo-detail">Subscribe, confirm unlimited downloads work, then cancel and confirm the downloads lock again when the pass ends.</span></span></li>
               <li><span class="todo-box" aria-hidden="true"></span><span>Confirm the part file opens in your printer software<span class="todo-detail">Open a downloaded file in your 3D printer software, check the size reads in millimetres, get it ready to print, and look at the preview before calling it good.</span></span></li>
@@ -17146,7 +17149,10 @@ function buildBracket(p){
     var hole = new THREE.Path(); hole.absarc(x, holeY, p.hole/2, 0, Math.PI*2, true); up.holes.push(hole);
   });
   var gUp = new THREE.ExtrudeGeometry(up, { depth: t, bevelEnabled: false, curveSegments: 40 });
-  gUp.translate(0, t, -d/2);
+  // Sink the upright 0.5 mm into the base so the two parts overlap
+  // instead of just touching — touching faces share an edge exactly and
+  // the file comes out non-manifold.
+  gUp.translate(0, t - 0.5, -d/2);
 
   // base
   var bs = new THREE.Shape();
@@ -17209,12 +17215,15 @@ function buildBattery(p){
   var geos = [];
   function box(sx, sy, sz, x, y, z){ var g = new THREE.BoxGeometry(sx, sy, sz); g.translate(x, y, z); return g; }
   geos.push(box(L + 2 * w, w, W + 2 * w, 0, w / 2, 0));
-  geos.push(box(w, trayH, W, -(L / 2 + w / 2), w + trayH / 2, 0));
-  geos.push(box(w, trayH, W, (L / 2 + w / 2), w + trayH / 2, 0));
+  // Walls run 0.5 mm into the floor and 0.5 mm past each other at the
+  // corners, so the parts overlap instead of touching face-to-face —
+  // touching faces share edges exactly and the file comes out non-manifold.
+  geos.push(box(w, trayH + 0.5, W + 1, -(L / 2 + w / 2), w - 0.5 + (trayH + 0.5) / 2, 0));
+  geos.push(box(w, trayH + 0.5, W + 1, (L / 2 + w / 2), w - 0.5 + (trayH + 0.5) / 2, 0));
   function wallWithSlots(){
-    var totalW = L + 2 * w;
+    var totalW = L + 2 * w + 1;
     var shape = new THREE.Shape();
-    shape.moveTo(-totalW / 2, 0); shape.lineTo(totalW / 2, 0); shape.lineTo(totalW / 2, trayH); shape.lineTo(-totalW / 2, trayH); shape.closePath();
+    shape.moveTo(-totalW / 2, 0); shape.lineTo(totalW / 2, 0); shape.lineTo(totalW / 2, trayH + 0.5); shape.lineTo(-totalW / 2, trayH + 0.5); shape.closePath();
     var s;
     for(s = 0; s < p.straps; s++){
       var cx = p.straps === 1 ? 0 : (-L / 2 + L * (s + 0.5) / p.straps);
@@ -17225,8 +17234,8 @@ function buildBattery(p){
     }
     return new THREE.ExtrudeGeometry(shape, { depth: w, bevelEnabled: false, curveSegments: 8 });
   }
-  var gf = wallWithSlots(); gf.translate(0, w, W / 2); geos.push(gf);
-  var gb = wallWithSlots(); gb.translate(0, w, -W / 2 - w); geos.push(gb);
+  var gf = wallWithSlots(); gf.translate(0, w - 0.5, W / 2); geos.push(gf);
+  var gb = wallWithSlots(); gb.translate(0, w - 0.5, -W / 2 - w); geos.push(gb);
   return { geos: geos, name: "Battery tray / mount", extra: { trayH: trayH } };
 }
 
@@ -17237,8 +17246,11 @@ function buildVent(p){
   function box(sx, sy, sz, x, y, z){ var g = new THREE.BoxGeometry(sx, sy, sz); g.translate(x, y, z); return g; }
   geos.push(box(W, frame, D, 0, H - frame / 2, 0));
   geos.push(box(W, frame, D, 0, frame / 2, 0));
-  geos.push(box(frame, H - 2 * frame, D, -(W / 2 - frame / 2), H / 2, 0));
-  geos.push(box(frame, H - 2 * frame, D, (W / 2 - frame / 2), H / 2, 0));
+  // Stiles run 0.5 mm into the rails at each end so the frame joints
+  // overlap instead of touching face-to-face (touching faces share an
+  // edge exactly and the file comes out non-manifold).
+  geos.push(box(frame, H - 2 * frame + 1, D, -(W / 2 - frame / 2), H / 2, 0));
+  geos.push(box(frame, H - 2 * frame + 1, D, (W / 2 - frame / 2), H / 2, 0));
   var innerW = W - 2 * frame, innerH = H - 2 * frame;
   var chord = Math.min(Math.max(14, D * 1.05), Math.max(10, (innerH / p.louvers) * 0.92 / Math.sin(0.7)));
   var i;
@@ -17257,6 +17269,18 @@ function buildGuide(p){
   var slotW = p.slotWidth;
   if(slotW > p.width - 16){ slotW = Math.max(6, p.width - 16); warnings.push("Slot width reduced to " + fmt(slotW) + " mm so the slot stays inside the plate."); }
   var slotLen = Math.max(20, p.length - 50);
+  // The slot must end well short of the plate ends — at the extremes it
+  // ran exactly to the edge, broke through, and the file came out with
+  // open ends. Keep at least 8 mm of material past each rounded end.
+  if(slotLen + slotW > p.length - 16){
+    slotLen = Math.max(20, p.length - slotW - 16);
+    if(slotLen <= 20 && p.length - slotW - 16 < 20){
+      // Even the shortest slot breaks through: narrow the slot instead.
+      slotW = Math.max(6, (p.length - 36) / 2);
+      slotLen = Math.max(20, p.length - 50);
+    }
+    warnings.push("Slot shortened to " + fmt(slotLen) + " mm so it stays inside the plate.");
+  }
   var shape = new THREE.Shape();
   shape.moveTo(-p.length / 2, -p.width / 2); shape.lineTo(p.length / 2, -p.width / 2); shape.lineTo(p.length / 2, p.width / 2); shape.lineTo(-p.length / 2, p.width / 2); shape.closePath();
   var r = slotW / 2, hl = slotLen / 2;
@@ -17403,9 +17427,12 @@ function buildPhoneMount(p){
   function box(sx, sy, sz, x, y, z){ var g = new THREE.BoxGeometry(sx, sy, sz); g.translate(x, y, z); return g; }
   var W = p.phoneWidth, dep = p.phoneDepth + 6;
   geos.push(box(W + 10, 130, 4, 0, 65, 0));
-  geos.push(box(4, 110, dep, -(W / 2 + 3), 62, dep / 2 - 2));
-  geos.push(box(4, 110, dep, (W / 2 + 3), 62, dep / 2 - 2));
-  geos.push(box(W + 10, 14, dep, 0, 7, dep / 2 - 2));
+  // Tray and grips sit 0.5 mm proud of the back plate instead of with
+  // their back faces exactly on it — coplanar faces share edges exactly
+  // and the file comes out non-manifold.
+  geos.push(box(4, 110, dep, -(W / 2 + 3), 62, dep / 2 - 1.5));
+  geos.push(box(4, 110, dep, (W / 2 + 3), 62, dep / 2 - 1.5));
+  geos.push(box(W + 10, 14, dep, 0, 7, dep / 2 - 1.5));
   var neck = new THREE.CylinderGeometry(6, 6, 9, 20);
   neck.rotateX(Math.PI / 2);
   neck.translate(0, 65, -6);
@@ -17478,7 +17505,9 @@ function buildMudFlap(p){
   });
   var gt = new THREE.ExtrudeGeometry(top, { depth: 4, bevelEnabled: false, curveSegments: 24 });
   var low = new THREE.Shape();
-  low.moveTo(-p.flapWidth / 2, -120); low.lineTo(p.flapWidth / 2, -120); low.lineTo(p.flapWidth / 2, 0); low.lineTo(-p.flapWidth / 2, 0); low.closePath();
+  // The low half runs 0.5 mm past the bend line so the two halves
+  // overlap instead of meeting on exactly the same edge.
+  low.moveTo(-p.flapWidth / 2, -120); low.lineTo(p.flapWidth / 2, -120); low.lineTo(p.flapWidth / 2, 0.5); low.lineTo(-p.flapWidth / 2, 0.5); low.closePath();
   var gl = new THREE.ExtrudeGeometry(low, { depth: 4, bevelEnabled: false, curveSegments: 8 });
   gl.rotateX(p.bend * Math.PI / 180);
   return { geos: [gt, gl], name: "Mud flap bracket", extra: { spacing: spacing } };
@@ -17908,7 +17937,10 @@ function buildShelfBracket(p){
     var hole = new THREE.Path(); hole.absarc(0, y, 2.75, 0, Math.PI * 2, true); up.holes.push(hole);
   }
   var gUp = new THREE.ExtrudeGeometry(up, { depth: t, bevelEnabled: false, curveSegments: 24 });
-  gUp.translate(0, t, -p.shelfDepth / 2);
+  // Sink the upright 0.5 mm into the base so the two parts overlap
+  // instead of just touching — touching faces share an edge exactly and
+  // the file comes out non-manifold.
+  gUp.translate(0, t - 0.5, -p.shelfDepth / 2);
   geos.push(gUp);
   // shelf leg (base)
   var bs = new THREE.Shape();
@@ -25261,21 +25293,35 @@ function buildSnowMaker(gen, p){
     /* Opening is clear space between two 4 mm rails. */
     var outer = p.opening + 8;
     box(outer, 4, p.length, 0, 2, 0);
-    [-1, 1].forEach(function(side){ box(4, p.railHeight, p.length, side * (p.opening / 2 + 2), 4 + p.railHeight / 2, 0); });
+    /* Rails sink 0.5 mm into the base so they overlap it instead of sitting
+       exactly on it — touching faces share edges exactly and the file comes
+       out non-manifold. */
+    [-1, 1].forEach(function(side){ box(4, p.railHeight, p.length, side * (p.opening / 2 + 2), 4 + p.railHeight / 2 - 0.5, 0); });
   } else if(kind === "hook"){
     box(p.width + 24, p.plateHeight, 5, 0, p.plateHeight / 2, -2.5);
-    box(p.width, 8, p.reach, 0, p.plateHeight * 0.65, p.reach / 2);
+    /* Arm sinks 0.5 mm into the plate so it overlaps instead of touching.
+       The lip stays where it was, so its front face now stands 0.5 mm proud
+       of the arm's front face instead of coplanar with it — coplanar faces
+       share an edge exactly and the file comes out non-manifold. */
+    box(p.width, 8, p.reach, 0, p.plateHeight * 0.65, p.reach / 2 - 0.5);
     box(p.width, 12, 8, 0, p.plateHeight * 0.65 + 10, p.reach - 4);
   } else if(kind === "tray"){
     box(p.length, 4, p.width, 0, 2, 0);
     [-1, 1].forEach(function(side){
-      box(p.length, p.wallHeight, 4, 0, 4 + p.wallHeight / 2, side * (p.width / 2 - 2));
-      box(4, p.wallHeight, p.width - 8, side * (p.length / 2 - 2), 4 + p.wallHeight / 2, 0);
+      /* Walls sink 0.5 mm into the floor, and the end walls run 0.5 mm past
+         the long walls' inner faces, so the corners overlap instead of meeting
+         face-to-face — touching faces share edges exactly and the file comes
+         out non-manifold. */
+      box(p.length, p.wallHeight, 4, 0, 4 + p.wallHeight / 2 - 0.5, side * (p.width / 2 - 2));
+      box(4, p.wallHeight, p.width - 7, side * (p.length / 2 - 2), 4 + p.wallHeight / 2 - 0.5, 0);
     });
   } else if(kind === "shelf"){
     box(p.length, 5, p.width, 0, 2.5, 0);
-    box(p.length, 16, 5, 0, 13, -p.width / 2 + 2.5);
-    box(p.length, p.wallHeight, 5, 0, 5 + p.wallHeight / 2, p.width / 2 - 2.5);
+    /* Rails sink 0.5 mm into the base so they overlap it instead of sitting
+       exactly on it — touching faces share edges exactly and the file comes
+       out non-manifold. */
+    box(p.length, 16, 5, 0, 13 - 0.5, -p.width / 2 + 2.5);
+    box(p.length, p.wallHeight, 5, 0, 5 + p.wallHeight / 2 - 0.5, p.width / 2 - 2.5);
   } else if(kind === "block"){
     box(p.length, p.height, p.width, 0, p.height / 2, 0);
   }
@@ -30904,34 +30950,355 @@ canvas.addEventListener("wheel", function(e){
   camTargetDist = clamp(camTargetDist * (e.deltaY > 0 ? 1.12 : 0.89), 60, 1600);
 }, { passive: false });
 
-/* ---------------- STL download — locked behind the pay wall ----------------
+/* ---------------- STL download — paid export ----------------
    Visitors can see everything for free: the 3D preview, measurements,
    print notes, and print checks all run without paying. The STL file
-   itself is a paid export ($5 single / $19-per-month pass) and NO file
-   is built until payment is completed. Stripe payment links are live,
-   but the STL builder is still not back in this page, so there is
-   deliberately no code path here that builds an STL file or triggers
-   a download of one — the old export code was removed, not just hidden,
-   and there is no save link in the page.
-   The free STL links further down are links out to other authors'
-   pages and are unaffected. */
+   itself is a paid export ($5 single / $19-per-month pass). The file is
+   built fresh in the browser from the maker selected right now and the
+   numbers in that maker's fields right now, and saved as a binary STL
+   (millimetres, Z-up, the way printer software expects it).
+   Unlock: this is a static page with no backend and no sign-in yet, so
+   the unlock is simple, not server-verified. After a payment, the Stripe
+   payment link sends the buyer back here with ?paid=single or ?paid=pass
+   in the address, and this page records that in localStorage: a single
+   payment is good for one download, the pass is unlimited. Anyone who
+   types that address by hand can open the download too — a fully
+   verified unlock needs a backend that checks the payment with Stripe
+   plus sign-in, which is not built yet. */
+var lastStlUrl = null;
+var UNLOCK_KEY = "fabcad_unlock_v1";
+function getUnlock(){
+  try {
+    var u = JSON.parse(localStorage.getItem(UNLOCK_KEY) || "null");
+    if(u && (u.type === "pass" || u.type === "single")) return u;
+  } catch(e){}
+  return null;
+}
+function setUnlock(u){
+  try {
+    if(u) localStorage.setItem(UNLOCK_KEY, JSON.stringify(u));
+    else localStorage.removeItem(UNLOCK_KEY);
+  } catch(e){}
+  refreshDownloadButton();
+}
+function refreshDownloadButton(){
+  var btn = document.getElementById("btnStl");
+  if(!btn) return;
+  var u = getUnlock();
+  if(u && u.type === "pass") btn.textContent = "Download STL";
+  else if(u && u.type === "single" && u.credits > 0) btn.textContent = "Download STL — " + u.credits + (u.credits === 1 ? " download left" : " downloads left");
+  else btn.textContent = "Download STL — locked";
+}
+/* Stripe sends the buyer back here after payment (?paid=single or
+   ?paid=pass). Record the unlock, tell the buyer, and take the
+   parameter out of the address so a refresh does not add it twice. */
+function applyPaidReturn(){
+  var q = null;
+  try { q = new URLSearchParams(window.location.search); } catch(e){ return; }
+  var paid = q.get("paid");
+  if(paid !== "single" && paid !== "pass") return;
+  var u = getUnlock();
+  if(paid === "pass"){
+    setUnlock({ type: "pass" });
+  } else if(u && u.type === "pass"){
+    /* a pass already covers everything */
+  } else {
+    setUnlock({ type: "single", credits: (u && u.type === "single" ? u.credits : 0) + 1 });
+  }
+  // The first rebuild runs after this script and clears the pay-wall
+  // message, so say it after that — otherwise the buyer never sees it.
+  setTimeout(function(){
+    var status = document.getElementById("paywallStatus");
+    if(status){
+      status.innerHTML = paid === "pass"
+        ? "<strong>Payment received — your pass is active.</strong> Unlimited STL downloads are unlocked on this device. Pick a maker and tap Download STL."
+        : "<strong>Payment received — one download unlocked.</strong> Pick a maker and tap Download STL. It is unlocked on this device.";
+    }
+    try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch(e){}
+    var wall = document.getElementById("paywall");
+    if(wall) wall.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, 0);
+}
 function invalidateDownload(){
-  // Called on every rebuild. There is never a file or save link to
-  // clear — this just resets the pay-wall message for the new part.
+  // Called on every rebuild. The file built for the old numbers is no
+  // good for the new ones, so the save link goes away until Download
+  // is tapped again — the unlock itself stays.
+  var link = document.getElementById("saveLink");
+  if(link) link.hidden = true;
+  var hint = document.getElementById("saveHint");
+  if(hint) hint.textContent = "";
   var status = document.getElementById("paywallStatus");
   if(status) status.textContent = "";
 }
-function exportSTL(){
-  // The Download button is the pay-wall entry point only. It runs the
-  // free print checks and points at the pay options — it never builds
-  // or downloads a file.
-  runValidation("Last run: just now, on the dimensions above — the checks are free. " + new Date().toLocaleTimeString("en-CA") + ".");
-  var status = document.getElementById("paywallStatus");
-  if(status){
-    status.innerHTML = "<strong>Download locked.</strong> Pay through Stripe below to unlock this STL — $5 for a single file or $19/month for unlimited exports. Google sign-in is not set up yet and the download does not unlock automatically after payment yet, so no file was made. The preview, measurements, print notes, and checks above stay free.";
+/* Split triangles at T-junctions. The triangulation three.js makes can
+   put one long edge across a face while the triangles next to it use
+   the same line in pieces — two rectangular holes whose edges line up
+   do this. The long edge and the pieces then count as open, though the
+   face is really covered. Splitting the long edge's triangle into a fan
+   over the points sitting on the edge makes both sides agree. Only
+   points that sit exactly on the edge (to within 0.0001 mm) count. */
+function splitTJunctions(verts, tris){
+  function ekey(a, b){ return a < b ? a + ":" + b : b + ":" + a; }
+  for(var iter = 0; iter < 3; iter++){
+    var edgeUse = {};
+    tris.forEach(function(t){
+      for(var k = 0; k < 3; k++){
+        var key = ekey(t[k], t[(k + 1) % 3]);
+        edgeUse[key] = (edgeUse[key] || 0) + 1;
+      }
+    });
+    // Endpoints of open edges are the only points that can sit on one.
+    var cand = {};
+    tris.forEach(function(t){
+      for(var k = 0; k < 3; k++){
+        if(edgeUse[ekey(t[k], t[(k + 1) % 3])] === 1){ cand[t[k]] = true; cand[t[(k + 1) % 3]] = true; }
+      }
+    });
+    var candIds = Object.keys(cand).map(Number);
+    var changed = false, out = [];
+    tris.forEach(function(t){
+      var split = false;
+      for(var k = 0; k < 3 && !split; k++){
+        var a = t[k], b = t[(k + 1) % 3], c = t[(k + 2) % 3];
+        var ax = verts[a].x, ay = verts[a].y, az = verts[a].z;
+        var bx = verts[b].x, by = verts[b].y, bz = verts[b].z;
+        var dx = bx - ax, dy = by - ay, dz = bz - az;
+        var len2 = dx * dx + dy * dy + dz * dz;
+        if(len2 < 1e-12) continue;
+        var pts = [];
+        candIds.forEach(function(v){
+          if(v === a || v === b) return;
+          var px = verts[v].x - ax, py = verts[v].y - ay, pz = verts[v].z - az;
+          var tt = (px * dx + py * dy + pz * dz) / len2;
+          if(tt <= 1e-6 || tt >= 1 - 1e-6) return;
+          var qx = px - tt * dx, qy = py - tt * dy, qz = pz - tt * dz;
+          if(qx * qx + qy * qy + qz * qz < 1e-8) pts.push({ v: v, t: tt }); // within 0.0001 mm of the line
+        });
+        if(pts.length){
+          pts.sort(function(p, q){ return p.t - q.t; });
+          var chain = [a].concat(pts.map(function(p){ return p.v; })).concat([b]);
+          for(var s = 0; s + 1 < chain.length; s++) out.push([chain[s], chain[s + 1], c]);
+          split = true;
+          changed = true;
+        }
+      }
+      if(!split) out.push(t);
+    });
+    tris = out;
+    if(!changed) break;
   }
-  var wall = document.getElementById("paywall");
-  if(wall) wall.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  return tris;
+}
+/* Fill small flat holes left by open tube ends. A half torus, a hook, or
+   an arch ends in an open ring — the ring is flat and round, so a fan of
+   triangles across it closes the part. Only loops that are flat, convex,
+   small (no more than 1000 sq mm — a tube end, not a real opening), and
+   short (32 edges or fewer) get filled. Anything bigger, bent, or
+   dented inwards is left alone: filling that would invent shape. */
+function fillPlanarHoles(verts, tris){
+  var edgeUse = {};
+  function ekey(a, b){ return a < b ? a + ":" + b : b + ":" + a; }
+  tris.forEach(function(t){
+    for(var k = 0; k < 3; k++){
+      var key = ekey(t[k], t[(k + 1) % 3]);
+      edgeUse[key] = (edgeUse[key] || 0) + 1;
+    }
+  });
+  // Directed boundary edges, in the direction their one triangle uses them.
+  var next = {};
+  tris.forEach(function(t){
+    for(var k = 0; k < 3; k++){
+      var a = t[k], b = t[(k + 1) % 3];
+      if(edgeUse[ekey(a, b)] !== 1) continue;
+      if(next[a] === undefined) next[a] = b;
+      else if(next[a] !== b) next[a] = -1; // vertex in two boundary edges — ambiguous
+    }
+  });
+  var done = {}, out = tris.slice();
+  Object.keys(next).forEach(function(s){
+    var start = +s;
+    if(done[start] || next[start] === undefined || next[start] < 0) return;
+    var loop = [], v = start, guard = 0;
+    while(v !== undefined && v >= 0 && !done[v] && guard++ < 64){
+      done[v] = true;
+      loop.push(v);
+      v = next[v];
+      if(v === start) break;
+    }
+    if(v !== start || loop.length < 3 || loop.length > 32) return;
+    // Flat? Fit a plane through the loop with Newell's method.
+    var nx = 0, ny = 0, nz = 0, cx = 0, cy = 0, cz = 0, i, p, q;
+    for(i = 0; i < loop.length; i++){
+      p = verts[loop[i]]; q = verts[loop[(i + 1) % loop.length]];
+      cx += p.x; cy += p.y; cz += p.z;
+      nx += (p.y - q.y) * (p.z + q.z);
+      ny += (p.z - q.z) * (p.x + q.x);
+      nz += (p.x - q.x) * (p.y + q.y);
+    }
+    var n = loop.length;
+    cx /= n; cy /= n; cz /= n;
+    var nlen = Math.sqrt(nx * nx + ny * ny + nz * nz);
+    if(nlen < 1e-9) return; // zero-area loop (a slit, not a hole)
+    if(nlen / 2 > 1000) return; // a real opening, not a tube end
+    nx /= nlen; ny /= nlen; nz /= nlen;
+    for(i = 0; i < n; i++){
+      p = verts[loop[i]];
+      if(Math.abs((p.x - cx) * nx + (p.y - cy) * ny + (p.z - cz) * nz) > 0.01) return; // not flat
+    }
+    // Convex? Every turn must go the same way round the loop.
+    var sign = 0;
+    for(i = 0; i < n; i++){
+      var a = verts[loop[i]], b = verts[loop[(i + 1) % n]], c = verts[loop[(i + 2) % n]];
+      var e1x = b.x - a.x, e1y = b.y - a.y, e1z = b.z - a.z;
+      var e2x = c.x - b.x, e2y = c.y - b.y, e2z = c.z - b.z;
+      var crx = e1y * e2z - e1z * e2y, cry = e1z * e2x - e1x * e2z, crz = e1x * e2y - e1y * e2x;
+      var d = crx * nx + cry * ny + crz * nz;
+      if(Math.abs(d) < 1e-9) return; // straight corner — not a clean convex loop
+      if(sign === 0) sign = d > 0 ? 1 : -1;
+      else if((d > 0) !== (sign > 0)) return; // turns the other way — not convex
+    }
+    // Fan from the middle of the loop. Neighbouring triangles cross a
+    // shared edge in opposite directions, so the fan must run each loop
+    // edge backwards from how the existing triangle runs it.
+    var cId = verts.length;
+    verts.push(new THREE.Vector3(cx, cy, cz));
+    for(i = 0; i < n; i++){
+      out.push([cId, loop[(i + 1) % n], loop[i]]);
+    }
+  });
+  return out;
+}
+function exportSTL(){
+  var unlock = getUnlock();
+  var status = document.getElementById("paywallStatus");
+  var saveLink = document.getElementById("saveLink");
+  var saveHint = document.getElementById("saveHint");
+  if(!unlock || (unlock.type === "single" && !(unlock.credits > 0))){
+    // Locked: run the free checks and point at the pay options.
+    runValidation("Last run: just now, on the dimensions above — the checks are free. " + new Date().toLocaleTimeString("en-CA") + ".");
+    if(status){
+      status.innerHTML = "<strong>Download locked.</strong> Pay through Stripe below to unlock this STL — $5 for a single file or $19/month for unlimited exports. Google sign-in is not set up yet, so no file was made. The preview, measurements, print notes, and checks above stay free.";
+    }
+    var wall = document.getElementById("paywall");
+    if(wall) wall.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    return;
+  }
+  try {
+    // Build the file FIRST, while this tap still counts as a user gesture.
+    // The print checks used to run before the file was built; on a phone
+    // that delay made the browser block the download, so the button
+    // appeared to do nothing. The checks now run after the file is ready.
+    // Build it fresh from the maker tab selected right now and the numbers
+    // in that maker's fields right now — never from the 3D scene and never
+    // from a file built earlier.
+    warnings = [];
+    var built = buildCurrent();
+    // Weld vertices that coincide to within 0.0001 mm. Three.js builds
+    // caps and walls from the same outline, but the closing point of a
+    // circle comes back with a ~1e-15 residue (sin(2*PI) is not exactly
+    // 0), so the two sides of a seam carry vertices that differ in the
+    // 15th decimal. Without welding, the seam reads as a hole in the
+    // file even though the part is solid. 0.0001 mm is far below any
+    // printer resolution and below every real feature on these parts.
+    var WELD = 10000; // 1 step = 0.0001 mm
+    var verts = [], vmap = {}, tris = [];
+    function weldId(p){
+      var key = Math.round(p.x * WELD) + "," + Math.round(p.y * WELD) + "," + Math.round(p.z * WELD);
+      var id = vmap[key];
+      if(id === undefined){ id = verts.length; vmap[key] = id; verts.push(p); }
+      return id;
+    }
+    built.geos.forEach(function(geo){
+      var posAttr = geo.getAttribute("position");
+      if(!posAttr) return;
+      var idx = geo.getIndex();
+      var count = idx ? idx.count : posAttr.count;
+      var i;
+      for(i = 0; i + 2 < count; i += 3){
+        var ids = [], n, bad = false;
+        for(n = 0; n < 3; n++){
+          var vi = idx ? idx.getX(i + n) : i + n;
+          var lv = new THREE.Vector3().fromBufferAttribute(posAttr, vi);
+          if(!isFinite(lv.x) || !isFinite(lv.y) || !isFinite(lv.z)){ bad = true; break; }
+          // Convert Y-up (preview) to Z-up (what 3D printer software expects).
+          ids.push(weldId(new THREE.Vector3(lv.x, -lv.z, lv.y)));
+        }
+        if(bad) continue;
+        // Skip degenerate triangles (zero area) — a slicer chokes on them
+        // and they carry no shape. A real triangle always has area.
+        // Welding can also collapse a sliver triangle to a line or point.
+        if(ids[0] === ids[1] || ids[1] === ids[2] || ids[0] === ids[2]) continue;
+        var pa = verts[ids[0]], pb = verts[ids[1]], pc = verts[ids[2]];
+        var e1 = new THREE.Vector3().subVectors(pb, pa);
+        var e2 = new THREE.Vector3().subVectors(pc, pa);
+        var cross = new THREE.Vector3().crossVectors(e1, e2);
+        if(cross.lengthSq() < 1e-12) continue;
+        tris.push(ids);
+      }
+    });
+    // Repair T-junctions (one long edge where the neighbours use the same
+    // line in pieces) and close the small flat rings left by open tube
+    // ends, so the file comes out watertight.
+    tris = splitTJunctions(verts, tris);
+    tris = fillPlanarHoles(verts, tris);
+    if(!tris.length){
+      throw new Error("That part came out empty — change a size slightly, then try again.");
+    }
+    var name = fileName();
+    var buffer = new ArrayBuffer(84 + tris.length * 50);
+    var dv = new DataView(buffer);
+    // Name the part inside the file's header, so printer software and STL
+    // viewers show which part this file actually is.
+    var headerText = ("FabCAD - " + built.name + " - " + name).slice(0, 79);
+    var hi;
+    for(hi = 0; hi < headerText.length; hi++){ dv.setUint8(hi, headerText.charCodeAt(hi)); }
+    dv.setUint32(80, tris.length, true);
+    var offset = 84;
+    var u = new THREE.Vector3(), v = new THREE.Vector3(), nrm = new THREE.Vector3();
+    tris.forEach(function(t){
+      var pa = verts[t[0]], pb = verts[t[1]], pc = verts[t[2]];
+      u.subVectors(pb, pa); v.subVectors(pc, pa); nrm.crossVectors(u, v).normalize();
+      dv.setFloat32(offset, nrm.x, true); dv.setFloat32(offset + 4, nrm.y, true); dv.setFloat32(offset + 8, nrm.z, true);
+      var k, pts = [pa, pb, pc];
+      for(k = 0; k < 3; k++){
+        dv.setFloat32(offset + 12 + k * 12, pts[k].x, true);
+        dv.setFloat32(offset + 16 + k * 12, pts[k].y, true);
+        dv.setFloat32(offset + 20 + k * 12, pts[k].z, true);
+      }
+      offset += 50;
+    });
+    // The file is good — only now spend a single-download credit.
+    if(unlock.type === "single"){
+      unlock.credits -= 1;
+      setUnlock(unlock);
+    }
+    var blob = new Blob([buffer], { type: "application/octet-stream" });
+    if(lastStlUrl){ URL.revokeObjectURL(lastStlUrl); }
+    lastStlUrl = URL.createObjectURL(blob);
+    var kb = Math.max(1, Math.round(blob.size / 1024));
+    // Put a real, visible save link on the page and point it at the file.
+    // A tap on a real link works in phone browsers and in-app viewers that
+    // silently block a hidden, script-clicked download.
+    saveLink.href = lastStlUrl;
+    saveLink.setAttribute("download", name);
+    saveLink.textContent = "Save your part file — " + name + " (" + kb + " KB)";
+    saveLink.hidden = false;
+    saveHint.innerHTML = "<strong>Your file is ready — and this is exactly what's in it:</strong> " + built.name + ", built from the numbers on screen right now (" + tris.length.toLocaleString("en-CA") + " triangles, " + kb + " KB, file name " + name + "). If it did not download on its own, tap the green <strong>Save your part file</strong> button above. On a phone it lands in your Downloads / Files. Change any number and this button disappears — download again to get a fresh file for the new numbers.";
+    if(status){
+      status.innerHTML = "<strong>Download ready.</strong> " + (unlock.type === "pass" ? "Pass active — unlimited downloads." : "Single download used." + (unlock.credits > 0 ? " " + unlock.credits + " left." : " Pay again for another file."));
+    }
+    // Try the automatic download as well — where the browser allows it,
+    // this saves the extra tap.
+    try { saveLink.click(); } catch(clickErr) { /* the visible link stays for a manual tap */ }
+    // Checks run last, for this exact file, now that the download is safe.
+    runValidation("Last run: just now, for this download — " + new Date().toLocaleTimeString("en-CA") + ".");
+    refreshDownloadButton();
+    var wall2 = document.getElementById("paywall");
+    if(wall2) wall2.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  } catch(err) {
+    if(saveLink) saveLink.hidden = true;
+    if(saveHint) saveHint.innerHTML = "<strong>Download did not work:</strong> " + (err && err.message ? err.message : "something went wrong building the file.") + " Try again — if it keeps failing, change a size slightly and tap Download once more.";
+  }
 }
 function fileName(){
   var gen = state.active;
@@ -32945,6 +33312,8 @@ function fileName(){
   return "tool-bracket-" + b.width + "x" + b.height + "-T" + b.thick + ".stl";
 }
 document.getElementById("btnStl").addEventListener("click", exportSTL);
+refreshDownloadButton();
+applyPaidReturn();
 
 /* ---------------- Controls wiring ---------------- */
 function syncPanel(gen){
