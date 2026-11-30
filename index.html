@@ -80,6 +80,17 @@
       .cat-open .cat-open-count{ color:var(--muted); font-weight:400; font-size:14px; margin-left:8px; }
       .cat-back{ appearance:none; border:1px solid var(--line); background:var(--panel); color:var(--ink); font:inherit; font-weight:600; font-size:14px; padding:8px 13px; border-radius:8px; cursor:pointer; min-height:40px; }
       .cat-back:hover{ border-color:var(--ink); }
+      .sys-list{ display:grid; gap:8px; margin-bottom:14px; }
+      .sys-list[hidden]{ display:none; }
+      .sys-btn{
+        appearance:none; border:1px solid var(--line); background:var(--panel); color:var(--ink);
+        font:inherit; text-align:left; padding:12px 14px; border-radius:10px; cursor:pointer; min-height:58px; width:100%;
+        display:flex; align-items:center; justify-content:space-between; gap:8px;
+      }
+      .sys-btn:hover{ border-color:var(--ink); }
+      .sys-btn .sys-name{ display:block; font-weight:600; font-size:15.5px; line-height:1.25; }
+      .sys-btn .sys-count{ display:block; color:var(--muted); font-weight:400; font-size:13px; margin-top:2px; }
+      .sys-btn .sys-arrow{ font-size:20px; line-height:1; color:var(--muted); flex:none; }
 
       .workspace{ display:grid; grid-template-columns:340px 1fr; gap:14px; align-items:start; }
       @media (max-width:820px){ .workspace{ grid-template-columns:1fr; } }
@@ -580,6 +591,7 @@
         <h3><span id="cat-open-name"></span><span class="cat-open-count" id="cat-open-count"></span></h3>
         <button type="button" class="cat-back" id="cat-back">&larr; All categories</button>
       </div>
+      <div class="sys-list" id="sys-list" hidden></div>
 
       <div class="tabs" role="group" aria-label="Choose a part to make">
         <button class="tab" data-tab="reducer" aria-pressed="true">Dust-collection reducer</button>
@@ -33773,7 +33785,17 @@ setTimeout(resize, 60);
    buttons — clicking one still runs the same selectPart() switch as
    before, so every maker's panel, 3D preview, measurements, and print
    checks work exactly as they did. Every maker is in exactly one
-   category (MAKER_CATS below). */
+   category (MAKER_CATS below). Automotive drills down RockAuto
+   style: opening it first shows a list of systems (Engine, Wheels
+   & Brakes, Interior, Body, Electrical, Emergency & Recovery,
+   Maintenance & Garage), each with its maker count, and tapping a
+   system shows only that system's makers. "All automotive" at the
+   top of the list shows the whole category. The header then reads
+   "Automotive > <system>" and its back button steps one level up
+   (to the system list), not straight to All categories. A maker
+   lands in a system through MAKER_SYS below, the same mapping
+   approach as MAKER_CATS — a new automotive maker must be added to
+   both maps, or it shows under "All automotive" only. */
 (function(){
   var MAKER_CAT_LIST = [
     ["automotive", "Automotive"],
@@ -34150,6 +34172,53 @@ setTimeout(resize, 60);
     ringlight:"home"
   };
 
+  /* Automotive systems (RockAuto-style drill-down): every automotive
+     maker is in exactly one system, keyed by maker id. Groups were
+     derived from the makers themselves — Engine is everything under
+     the bonnet (intake, throttle body, air filter, sensors, plus the
+     single exhaust-hanger, fuel-line and radiator-hose makers, which
+     are too few to be systems of their own yet); Wheels & Brakes is
+     wheel and brake hardware plus the spare tyre; Interior is
+     cabin-mounted (dash, mounts, organisers); Body is outside the
+     cabin (plates, flaps, racks, lights); Electrical is wiring and
+     battery; Emergency & Recovery is get-out-of-trouble gear
+     (extinguisher, first aid, tow straps, jerry can, jack);
+     Maintenance & Garage is service consumables and their
+     organisers. Systems with no makers yet (Suspension & Steering,
+     Transmission, Cooling or Exhaust on their own) simply do not
+     appear — add a row to MAKER_SYS_LIST and map makers to it in
+     MAKER_SYS and it shows up automatically. A new automotive maker
+     must be added here as well as in MAKER_CATS; one missing here
+     still appears under "All automotive". */
+  var MAKER_SYS_LIST = [
+    ["engine", "Engine"],
+    ["wheels", "Wheels & Brakes"],
+    ["interior", "Interior"],
+    ["body", "Body"],
+    ["electrical", "Electrical"],
+    ["emergency", "Emergency & Recovery"],
+    ["maintenance", "Maintenance & Garage"]
+  ];
+  var MAKER_SYS = {
+    adapter:"engine", flange:"engine", tbadapter:"engine", caibracket:"engine",
+    airfilter:"engine", sensorbung:"engine", exhausthanger:"engine",
+    fuelclip:"engine", radhose:"engine",
+    wheelspacer:"wheels", hubring:"wheels", wheelchock:"wheels", tiregauge:"wheels",
+    sparetire:"wheels", brakeline:"wheels",
+    gaugepod:"interior", phonemount:"interior", dashcam:"interior", obdmount:"interior",
+    cupholder:"interior", visorclip:"interior", trunkorg:"interior", cargonet:"interior",
+    cbradio:"interior",
+    platebracket:"body", platelight:"body", mudflap:"body", roofrack:"body",
+    roofbox:"body", lightbar:"body", antenna:"body", towhook:"body",
+    loomclip:"electrical", batteryhold:"electrical", termcover:"electrical",
+    jumpercable:"electrical",
+    fireext:"emergency", firstaid:"emergency", towstrap:"emergency", tiedown:"emergency",
+    jerrycan:"emergency", jackmount:"emergency",
+    oilfunnel:"maintenance", drainpan:"maintenance", creeperhook:"maintenance",
+    oilbottle:"maintenance", greasegun:"maintenance", plugorg:"maintenance",
+    gasketorg:"maintenance", clamporg:"maintenance", jackstand:"maintenance"
+  };
+
   var searchEl = document.getElementById("maker-search");
   var catEl = document.getElementById("maker-category");
   var statusEl = document.getElementById("browse-status");
@@ -34157,9 +34226,10 @@ setTimeout(resize, 60);
   var openEl = document.getElementById("cat-open");
   var openNameEl = document.getElementById("cat-open-name");
   var openCountEl = document.getElementById("cat-open-count");
+  var sysEl = document.getElementById("sys-list");
   var backBtn = document.getElementById("cat-back");
   var tabsEl = document.querySelector(".tabs");
-  if(!searchEl || !catEl || !tabsEl) return;
+  if(!searchEl || !catEl || !sysEl || !tabsEl) return;
   var tabs = Array.prototype.slice.call(tabsEl.querySelectorAll(".tab"));
   var total = tabs.length;
 
@@ -34196,7 +34266,12 @@ setTimeout(resize, 60);
     btn.appendChild(arrow);
     btn.addEventListener("click", function(){
       if(catEl.value === pair[0] && !searchEl.value.trim()){
-        closeCategory();
+        if(pair[0] === "automotive" && curSys){
+          curSys = "";
+          applyFilter();
+        } else {
+          closeCategory();
+        }
       } else {
         openCategory(pair[0], true);
       }
@@ -34205,12 +34280,81 @@ setTimeout(resize, 60);
     catListEl.appendChild(btn);
   });
 
+  /* Automotive system rows (RockAuto-style drill-down). Counts are
+     computed from the maker tabs at load, so they stay right when
+     makers are added. "All automotive" is the first row; the rest
+     come from MAKER_SYS_LIST, so a system added there appears here
+     automatically. */
+  var curSys = "";
+  function sysName(key){
+    for(var i = 0; i < MAKER_SYS_LIST.length; i++){
+      if(MAKER_SYS_LIST[i][0] === key) return MAKER_SYS_LIST[i][1];
+    }
+    return key;
+  }
+  var sysCounts = {};
+  var autoTotal = 0;
+  tabs.forEach(function(t){
+    var id = t.getAttribute("data-tab");
+    var s = MAKER_SYS[id];
+    if(s) sysCounts[s] = (sysCounts[s] || 0) + 1;
+    if(MAKER_CATS[id] === "automotive") autoTotal++;
+  });
+  function sysRow(label, countText, key){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sys-btn";
+    btn.setAttribute("data-sys", key);
+    var textWrap = document.createElement("span");
+    var name = document.createElement("span");
+    name.className = "sys-name";
+    name.textContent = label;
+    var count = document.createElement("span");
+    count.className = "sys-count";
+    count.textContent = countText;
+    textWrap.appendChild(name);
+    textWrap.appendChild(count);
+    var arrow = document.createElement("span");
+    arrow.className = "sys-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "\u203A";
+    btn.appendChild(textWrap);
+    btn.appendChild(arrow);
+    btn.addEventListener("click", function(){ openSystem(key); });
+    sysEl.appendChild(btn);
+  }
+  sysRow("All automotive", autoTotal + (autoTotal === 1 ? " maker" : " makers"), "all");
+  MAKER_SYS_LIST.forEach(function(pair){
+    sysRow(pair[1], (sysCounts[pair[0]] || 0) + " makers", pair[0]);
+  });
+  function openSystem(key){
+    curSys = key;
+    applyFilter();
+    if(openEl){
+      setTimeout(function(){ openEl.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
+    }
+  }
+  /* Back button: one level up inside Automotive (makers -> system
+     list), otherwise close the category as before. */
+  function goBack(){
+    if(catEl.value === "automotive" && curSys){
+      curSys = "";
+      applyFilter();
+      if(openEl){
+        setTimeout(function(){ openEl.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
+      }
+    } else {
+      closeCategory();
+    }
+  }
+
   /* Open a category: set the dropdown to match, clear any search text,
      show that category's makers, and bring the open-category header
      (and the makers under it) into view. */
   function openCategory(key, scroll){
     catEl.value = key;
     searchEl.value = "";
+    curSys = "";
     applyFilter();
     if(scroll && openEl){
       setTimeout(function(){ openEl.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
@@ -34219,10 +34363,11 @@ setTimeout(resize, 60);
   function closeCategory(){
     catEl.value = "";
     searchEl.value = "";
+    curSys = "";
     applyFilter();
     catListEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  if(backBtn) backBtn.addEventListener("click", closeCategory);
+  if(backBtn) backBtn.addEventListener("click", goBack);
 
   function catName(key){
     for(var i = 0; i < MAKER_CAT_LIST.length; i++){
@@ -34278,8 +34423,13 @@ setTimeout(resize, 60);
     var qNorm = normText(q);
     var qTokens = tokensOf(q);
     var cat = catEl.value;
+    var sys = (cat === "automotive") ? curSys : "";
+    /* At the system-list level the maker tabs stay hidden and the
+       system rows show instead; everywhere else the tabs behave as
+       before. */
+    if(sysEl) sysEl.hidden = !(cat === "automotive" && !qNorm && !sys);
     var browsing = !qNorm && !cat;
-    tabsEl.hidden = browsing;
+    tabsEl.hidden = browsing || (cat === "automotive" && !qNorm && !sys);
     if(dbJump) dbJump.hidden = !!qNorm;
     /* The category list never hides: the open category's card stays
        highlighted, and every other category stays one tap away. */
@@ -34294,8 +34444,9 @@ setTimeout(resize, 60);
     var shown = 0;
     tabs.forEach(function(t){
       var okCat = !cat || MAKER_CATS[t.getAttribute("data-tab")] === cat;
+      var okSys = !sys || sys === "all" || MAKER_SYS[t.getAttribute("data-tab")] === sys;
       var okQ = matchesQuery(t, qNorm, qTokens);
-      var show = okCat && okQ;
+      var show = okCat && okSys && okQ;
       t.hidden = !show;
       if(show) shown++;
     });
@@ -34305,17 +34456,18 @@ setTimeout(resize, 60);
        search never shows it). */
     if(openEl){
       if(cat && !qNorm){
-        openNameEl.textContent = catName(cat);
+        openNameEl.textContent = (sys && sys !== "all") ? catName(cat) + " \u203A " + sysName(sys) : catName(cat);
         openCountEl.textContent = shown + (shown === 1 ? " maker" : " makers");
         openEl.hidden = false;
       } else {
         openEl.hidden = true;
       }
+    if(backBtn) backBtn.textContent = sys ? "\u2190 Automotive" : "\u2190 All categories";
     }
     if(shown === 0){
-      statusEl.textContent = "No makers match" + (q ? " \u201C" + searchEl.value.trim() + "\u201D" : "") + (cat ? " in " + catName(cat) : "") + ". Try a different search or category.";
+      statusEl.textContent = "No makers match" + (q ? " \u201C" + searchEl.value.trim() + "\u201D" : "") + (cat ? " in " + ((sys && sys !== "all") ? catName(cat) + " \u203A " + sysName(sys) : catName(cat)) : "") + ". Try a different search or category.";
     } else {
-      statusEl.textContent = "Showing " + shown + " of " + total + " makers" + (cat ? " in " + catName(cat) : "") + (q ? " matching \u201C" + searchEl.value.trim() + "\u201D" : "") + ".";
+      statusEl.textContent = "Showing " + shown + " of " + total + " makers" + (cat ? " in " + ((sys && sys !== "all") ? catName(cat) + " \u203A " + sysName(sys) : catName(cat)) : "") + (q ? " matching \u201C" + searchEl.value.trim() + "\u201D" : "") + ".";
     }
   }
 
@@ -34325,10 +34477,12 @@ setTimeout(resize, 60);
      so the two controls never trap each other. */
   searchEl.addEventListener("input", function(){
     if(searchEl.value.trim() && catEl.value) catEl.value = "";
+    if(searchEl.value.trim() && curSys) curSys = "";
     applyFilter();
   });
   searchEl.addEventListener("search", function(){
     if(searchEl.value.trim() && catEl.value) catEl.value = "";
+    if(searchEl.value.trim() && curSys) curSys = "";
     applyFilter();
   });
   catEl.addEventListener("change", function(){
@@ -34336,6 +34490,7 @@ setTimeout(resize, 60);
       openCategory(catEl.value, true);
     } else {
       if(searchEl.value.trim()) searchEl.value = "";
+      curSys = "";
       applyFilter();
     }
   });
