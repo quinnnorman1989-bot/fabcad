@@ -581,6 +581,7 @@
             <option value="trailer">Trailer / RV / Boat</option>
             <option value="electrical">Electrical &amp; Power</option>
             <option value="snowmobile">Snowmobile</option>
+            <option value="atv">ATVs</option>
             <option value="storage">Storage &amp; Organization</option>
           </select>
         </div>
@@ -1124,6 +1125,36 @@
         <button class="tab" data-tab="snowstandblock" aria-pressed="false">Snowmobile track stand block</button>
         <button class="tab" data-tab="snowchockblock" aria-pressed="false">Snowmobile trailer wheel chock</button>
         <button class="tab" data-tab="snowrampblock" aria-pressed="false">Snowmobile loading ramp stop block</button>
+        <button class="tab" data-tab="skiskinstd" aria-pressed="false">Ski skins — standard</button>
+        <button class="tab" data-tab="skiskinwide" aria-pressed="false">Ski skins — wide</button>
+        <button class="tab" data-tab="skiskinnarr" aria-pressed="false">Ski skins — narrow</button>
+        <button class="tab" data-tab="skiskinmtn" aria-pressed="false">Ski skins — mountain</button>
+        <button class="tab" data-tab="skiskintrail" aria-pressed="false">Ski skins — trail</button>
+        <button class="tab" data-tab="skiloopstd" aria-pressed="false">Ski loops — standard</button>
+        <button class="tab" data-tab="skilooptall" aria-pressed="false">Ski loops — tall</button>
+        <button class="tab" data-tab="skiloopshort" aria-pressed="false">Ski loops — short</button>
+        <button class="tab" data-tab="skiloophd" aria-pressed="false">Ski loops — heavy duty</button>
+        <button class="tab" data-tab="skiloopwide" aria-pressed="false">Ski loops — wide</button>
+        <button class="tab" data-tab="skitipstd" aria-pressed="false">Ski tip caps — standard</button>
+        <button class="tab" data-tab="skitipwide" aria-pressed="false">Ski tip caps — wide</button>
+        <button class="tab" data-tab="skitipnarr" aria-pressed="false">Ski tip caps — narrow</button>
+        <button class="tab" data-tab="skitiptall" aria-pressed="false">Ski tip caps — tall</button>
+        <button class="tab" data-tab="skitipshort" aria-pressed="false">Ski tip caps — short</button>
+        <button class="tab" data-tab="skisaddlestd" aria-pressed="false">Ski saddle shims — standard</button>
+        <button class="tab" data-tab="skisaddlewide" aria-pressed="false">Ski saddle shims — wide</button>
+        <button class="tab" data-tab="skisaddlenarr" aria-pressed="false">Ski saddle shims — narrow</button>
+        <button class="tab" data-tab="skisaddlelong" aria-pressed="false">Ski saddle shims — long</button>
+        <button class="tab" data-tab="skisaddleshort" aria-pressed="false">Ski saddle shims — short</button>
+        <button class="tab" data-tab="skiboltstd" aria-pressed="false">Ski bolt spacers — standard</button>
+        <button class="tab" data-tab="skiboltthick" aria-pressed="false">Ski bolt spacers — thick</button>
+        <button class="tab" data-tab="skiboltthin" aria-pressed="false">Ski bolt spacers — thin</button>
+        <button class="tab" data-tab="skiboltbig" aria-pressed="false">Ski bolt spacers — big</button>
+        <button class="tab" data-tab="skiboltsmall" aria-pressed="false">Ski bolt spacers — small</button>
+        <button class="tab" data-tab="handguardstd" aria-pressed="false">Handguards — standard</button>
+        <button class="tab" data-tab="handguardtall" aria-pressed="false">Handguards — tall</button>
+        <button class="tab" data-tab="handguardshort" aria-pressed="false">Handguards — short</button>
+        <button class="tab" data-tab="handguardwide" aria-pressed="false">Handguards — wide</button>
+        <button class="tab" data-tab="handguardnarr" aria-pressed="false">Handguards — narrow</button>
         <button class="db-jump" type="button" onclick="document.getElementById('database').scrollIntoView({behavior:'smooth'});">Truck &amp; car sizes ↓</button>
       </div>
 
@@ -16097,6 +16128,846 @@
             <div class="print-note"><strong>Print note — Snowmobile loading ramp stop block</strong><p>General guidance, not a tested result: print in PETG or ASA. Measure the actual item and check the fit before use. A stop block that keeps the ramp foot from kicking out. Check ramp pins every load.</p></div>
           </section>
 
+          <!-- ============ SKISKINSTD ============ -->
+          <section class="gen-panel" id="panel-skiskinstd" hidden>
+            <h2>Ski skin — standard</h2>
+            <p class="sub">A low channel that bolts under a snowmobile ski and guides it straight as you load onto a trailer or truck bed. The channel inside matches the ski width you enter. Bolt holes run down the middle of the floor.</p>
+            <div class="field">
+              <label>Ski width (outside)
+                <span class="val"><input type="number" data-key="skiWidth" data-pair="skiWidth" min="120" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="skiWidth" min="120" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Skin length
+                <span class="val"><input type="number" data-key="skinLength" data-pair="skinLength" min="200" max="600" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="skinLength" min="200" max="600" step="1" />
+            </div>
+            <div class="field">
+              <label>Bolt holes
+                <span class="val"><input type="number" data-key="boltHoles" data-pair="boltHoles" min="2" max="8" step="1" /><span class="unit">holes</span></span>
+              </label>
+              <input type="range" data-key="boltHoles" min="2" max="8" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski skin — standard</strong>
+              <p>Print it floor down in PETG — PLA goes brittle in the cold. Countersink your bolts so the ski carbide does not catch the bolt heads. Print several and butt them end to end for a full-length run.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKISKINWIDE ============ -->
+          <section class="gen-panel" id="panel-skiskinwide" hidden>
+            <h2>Ski skin — wide</h2>
+            <p class="sub">A low channel that bolts under a snowmobile ski and guides it straight as you load onto a trailer or truck bed. The channel inside matches the ski width you enter. Bolt holes run down the middle of the floor.</p>
+            <div class="field">
+              <label>Ski width (outside)
+                <span class="val"><input type="number" data-key="skiWidth" data-pair="skiWidth" min="120" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="skiWidth" min="120" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Skin length
+                <span class="val"><input type="number" data-key="skinLength" data-pair="skinLength" min="200" max="600" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="skinLength" min="200" max="600" step="1" />
+            </div>
+            <div class="field">
+              <label>Bolt holes
+                <span class="val"><input type="number" data-key="boltHoles" data-pair="boltHoles" min="2" max="8" step="1" /><span class="unit">holes</span></span>
+              </label>
+              <input type="range" data-key="boltHoles" min="2" max="8" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski skin — wide</strong>
+              <p>Print it floor down in PETG — PLA goes brittle in the cold. Countersink your bolts so the ski carbide does not catch the bolt heads. Print several and butt them end to end for a full-length run.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKISKINNARR ============ -->
+          <section class="gen-panel" id="panel-skiskinnarr" hidden>
+            <h2>Ski skin — narrow</h2>
+            <p class="sub">A low channel that bolts under a snowmobile ski and guides it straight as you load onto a trailer or truck bed. The channel inside matches the ski width you enter. Bolt holes run down the middle of the floor.</p>
+            <div class="field">
+              <label>Ski width (outside)
+                <span class="val"><input type="number" data-key="skiWidth" data-pair="skiWidth" min="120" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="skiWidth" min="120" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Skin length
+                <span class="val"><input type="number" data-key="skinLength" data-pair="skinLength" min="200" max="600" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="skinLength" min="200" max="600" step="1" />
+            </div>
+            <div class="field">
+              <label>Bolt holes
+                <span class="val"><input type="number" data-key="boltHoles" data-pair="boltHoles" min="2" max="8" step="1" /><span class="unit">holes</span></span>
+              </label>
+              <input type="range" data-key="boltHoles" min="2" max="8" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski skin — narrow</strong>
+              <p>Print it floor down in PETG — PLA goes brittle in the cold. Countersink your bolts so the ski carbide does not catch the bolt heads. Print several and butt them end to end for a full-length run.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKISKINMTN ============ -->
+          <section class="gen-panel" id="panel-skiskinmtn" hidden>
+            <h2>Ski skin — mountain</h2>
+            <p class="sub">A low channel that bolts under a snowmobile ski and guides it straight as you load onto a trailer or truck bed. The channel inside matches the ski width you enter. Bolt holes run down the middle of the floor.</p>
+            <div class="field">
+              <label>Ski width (outside)
+                <span class="val"><input type="number" data-key="skiWidth" data-pair="skiWidth" min="120" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="skiWidth" min="120" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Skin length
+                <span class="val"><input type="number" data-key="skinLength" data-pair="skinLength" min="200" max="600" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="skinLength" min="200" max="600" step="1" />
+            </div>
+            <div class="field">
+              <label>Bolt holes
+                <span class="val"><input type="number" data-key="boltHoles" data-pair="boltHoles" min="2" max="8" step="1" /><span class="unit">holes</span></span>
+              </label>
+              <input type="range" data-key="boltHoles" min="2" max="8" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski skin — mountain</strong>
+              <p>Print it floor down in PETG — PLA goes brittle in the cold. Countersink your bolts so the ski carbide does not catch the bolt heads. Print several and butt them end to end for a full-length run.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKISKINTRAIL ============ -->
+          <section class="gen-panel" id="panel-skiskintrail" hidden>
+            <h2>Ski skin — trail</h2>
+            <p class="sub">A low channel that bolts under a snowmobile ski and guides it straight as you load onto a trailer or truck bed. The channel inside matches the ski width you enter. Bolt holes run down the middle of the floor.</p>
+            <div class="field">
+              <label>Ski width (outside)
+                <span class="val"><input type="number" data-key="skiWidth" data-pair="skiWidth" min="120" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="skiWidth" min="120" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Skin length
+                <span class="val"><input type="number" data-key="skinLength" data-pair="skinLength" min="200" max="600" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="skinLength" min="200" max="600" step="1" />
+            </div>
+            <div class="field">
+              <label>Bolt holes
+                <span class="val"><input type="number" data-key="boltHoles" data-pair="boltHoles" min="2" max="8" step="1" /><span class="unit">holes</span></span>
+              </label>
+              <input type="range" data-key="boltHoles" min="2" max="8" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski skin — trail</strong>
+              <p>Print it floor down in PETG — PLA goes brittle in the cold. Countersink your bolts so the ski carbide does not catch the bolt heads. Print several and butt them end to end for a full-length run.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKILOOPSTD ============ -->
+          <section class="gen-panel" id="panel-skiloopstd" hidden>
+            <h2>Ski loop — standard</h2>
+            <p class="sub">A closed hanging loop with two shanks that bolts to a ski tip or bumper as a grab handle and ski loop. The loop is the radius you enter; the long shank is the mounting side.</p>
+            <div class="field">
+              <label>Loop length
+                <span class="val"><input type="number" data-key="loopLength" data-pair="loopLength" min="150" max="400" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="loopLength" min="150" max="400" step="1" />
+            </div>
+            <div class="field">
+              <label>Loop wire diameter
+                <span class="val"><input type="number" data-key="wireDia" data-pair="wireDia" min="8" max="16" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="wireDia" min="8" max="16" step="1" />
+            </div>
+            <div class="field">
+              <label>Loop radius
+                <span class="val"><input type="number" data-key="hookRadius" data-pair="hookRadius" min="30" max="80" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="hookRadius" min="30" max="80" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski loop — standard</strong>
+              <p>Print it flat in PETG or ASA — it lives outside in the cold and takes pulls. This is a handle and tie point, not a tow point: never tow a sled by a printed loop.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKILOOPTALL ============ -->
+          <section class="gen-panel" id="panel-skilooptall" hidden>
+            <h2>Ski loop — tall</h2>
+            <p class="sub">A closed hanging loop with two shanks that bolts to a ski tip or bumper as a grab handle and ski loop. The loop is the radius you enter; the long shank is the mounting side.</p>
+            <div class="field">
+              <label>Loop length
+                <span class="val"><input type="number" data-key="loopLength" data-pair="loopLength" min="150" max="400" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="loopLength" min="150" max="400" step="1" />
+            </div>
+            <div class="field">
+              <label>Loop wire diameter
+                <span class="val"><input type="number" data-key="wireDia" data-pair="wireDia" min="8" max="16" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="wireDia" min="8" max="16" step="1" />
+            </div>
+            <div class="field">
+              <label>Loop radius
+                <span class="val"><input type="number" data-key="hookRadius" data-pair="hookRadius" min="30" max="80" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="hookRadius" min="30" max="80" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski loop — tall</strong>
+              <p>Print it flat in PETG or ASA — it lives outside in the cold and takes pulls. This is a handle and tie point, not a tow point: never tow a sled by a printed loop.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKILOOPSHORT ============ -->
+          <section class="gen-panel" id="panel-skiloopshort" hidden>
+            <h2>Ski loop — short</h2>
+            <p class="sub">A closed hanging loop with two shanks that bolts to a ski tip or bumper as a grab handle and ski loop. The loop is the radius you enter; the long shank is the mounting side.</p>
+            <div class="field">
+              <label>Loop length
+                <span class="val"><input type="number" data-key="loopLength" data-pair="loopLength" min="150" max="400" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="loopLength" min="150" max="400" step="1" />
+            </div>
+            <div class="field">
+              <label>Loop wire diameter
+                <span class="val"><input type="number" data-key="wireDia" data-pair="wireDia" min="8" max="16" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="wireDia" min="8" max="16" step="1" />
+            </div>
+            <div class="field">
+              <label>Loop radius
+                <span class="val"><input type="number" data-key="hookRadius" data-pair="hookRadius" min="30" max="80" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="hookRadius" min="30" max="80" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski loop — short</strong>
+              <p>Print it flat in PETG or ASA — it lives outside in the cold and takes pulls. This is a handle and tie point, not a tow point: never tow a sled by a printed loop.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKILOOPHD ============ -->
+          <section class="gen-panel" id="panel-skiloophd" hidden>
+            <h2>Ski loop — heavy duty</h2>
+            <p class="sub">A closed hanging loop with two shanks that bolts to a ski tip or bumper as a grab handle and ski loop. The loop is the radius you enter; the long shank is the mounting side.</p>
+            <div class="field">
+              <label>Loop length
+                <span class="val"><input type="number" data-key="loopLength" data-pair="loopLength" min="150" max="400" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="loopLength" min="150" max="400" step="1" />
+            </div>
+            <div class="field">
+              <label>Loop wire diameter
+                <span class="val"><input type="number" data-key="wireDia" data-pair="wireDia" min="8" max="16" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="wireDia" min="8" max="16" step="1" />
+            </div>
+            <div class="field">
+              <label>Loop radius
+                <span class="val"><input type="number" data-key="hookRadius" data-pair="hookRadius" min="30" max="80" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="hookRadius" min="30" max="80" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski loop — heavy duty</strong>
+              <p>Print it flat in PETG or ASA — it lives outside in the cold and takes pulls. This is a handle and tie point, not a tow point: never tow a sled by a printed loop.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKILOOPWIDE ============ -->
+          <section class="gen-panel" id="panel-skiloopwide" hidden>
+            <h2>Ski loop — wide</h2>
+            <p class="sub">A closed hanging loop with two shanks that bolts to a ski tip or bumper as a grab handle and ski loop. The loop is the radius you enter; the long shank is the mounting side.</p>
+            <div class="field">
+              <label>Loop length
+                <span class="val"><input type="number" data-key="loopLength" data-pair="loopLength" min="150" max="400" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="loopLength" min="150" max="400" step="1" />
+            </div>
+            <div class="field">
+              <label>Loop wire diameter
+                <span class="val"><input type="number" data-key="wireDia" data-pair="wireDia" min="8" max="16" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="wireDia" min="8" max="16" step="1" />
+            </div>
+            <div class="field">
+              <label>Loop radius
+                <span class="val"><input type="number" data-key="hookRadius" data-pair="hookRadius" min="30" max="80" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="hookRadius" min="30" max="80" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski loop — wide</strong>
+              <p>Print it flat in PETG or ASA — it lives outside in the cold and takes pulls. This is a handle and tie point, not a tow point: never tow a sled by a printed loop.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKITIPSTD ============ -->
+          <section class="gen-panel" id="panel-skitipstd" hidden>
+            <h2>Ski tip cap — standard</h2>
+            <p class="sub">A cap that drops over the front tip of a snowmobile ski to protect it in storage and on the trailer. Open at the bottom and the back. The inside matches the tip width you enter, so add a few millimetres if your tip is a tight measure.</p>
+            <div class="field">
+              <label>Tip width
+                <span class="val"><input type="number" data-key="tipWidth" data-pair="tipWidth" min="120" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipWidth" min="120" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Tip length
+                <span class="val"><input type="number" data-key="tipLength" data-pair="tipLength" min="100" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipLength" min="100" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Tip height
+                <span class="val"><input type="number" data-key="tipHeight" data-pair="tipHeight" min="40" max="120" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipHeight" min="40" max="120" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski tip cap — standard</strong>
+              <p>Print it open-side down in PETG. A cap is a cover, not armour: it keeps dings off in the garage and on the trailer, it will not survive hitting a rock on the trail.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKITIPWIDE ============ -->
+          <section class="gen-panel" id="panel-skitipwide" hidden>
+            <h2>Ski tip cap — wide</h2>
+            <p class="sub">A cap that drops over the front tip of a snowmobile ski to protect it in storage and on the trailer. Open at the bottom and the back. The inside matches the tip width you enter, so add a few millimetres if your tip is a tight measure.</p>
+            <div class="field">
+              <label>Tip width
+                <span class="val"><input type="number" data-key="tipWidth" data-pair="tipWidth" min="120" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipWidth" min="120" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Tip length
+                <span class="val"><input type="number" data-key="tipLength" data-pair="tipLength" min="100" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipLength" min="100" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Tip height
+                <span class="val"><input type="number" data-key="tipHeight" data-pair="tipHeight" min="40" max="120" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipHeight" min="40" max="120" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski tip cap — wide</strong>
+              <p>Print it open-side down in PETG. A cap is a cover, not armour: it keeps dings off in the garage and on the trailer, it will not survive hitting a rock on the trail.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKITIPNARR ============ -->
+          <section class="gen-panel" id="panel-skitipnarr" hidden>
+            <h2>Ski tip cap — narrow</h2>
+            <p class="sub">A cap that drops over the front tip of a snowmobile ski to protect it in storage and on the trailer. Open at the bottom and the back. The inside matches the tip width you enter, so add a few millimetres if your tip is a tight measure.</p>
+            <div class="field">
+              <label>Tip width
+                <span class="val"><input type="number" data-key="tipWidth" data-pair="tipWidth" min="120" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipWidth" min="120" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Tip length
+                <span class="val"><input type="number" data-key="tipLength" data-pair="tipLength" min="100" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipLength" min="100" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Tip height
+                <span class="val"><input type="number" data-key="tipHeight" data-pair="tipHeight" min="40" max="120" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipHeight" min="40" max="120" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski tip cap — narrow</strong>
+              <p>Print it open-side down in PETG. A cap is a cover, not armour: it keeps dings off in the garage and on the trailer, it will not survive hitting a rock on the trail.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKITIPTALL ============ -->
+          <section class="gen-panel" id="panel-skitiptall" hidden>
+            <h2>Ski tip cap — tall</h2>
+            <p class="sub">A cap that drops over the front tip of a snowmobile ski to protect it in storage and on the trailer. Open at the bottom and the back. The inside matches the tip width you enter, so add a few millimetres if your tip is a tight measure.</p>
+            <div class="field">
+              <label>Tip width
+                <span class="val"><input type="number" data-key="tipWidth" data-pair="tipWidth" min="120" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipWidth" min="120" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Tip length
+                <span class="val"><input type="number" data-key="tipLength" data-pair="tipLength" min="100" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipLength" min="100" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Tip height
+                <span class="val"><input type="number" data-key="tipHeight" data-pair="tipHeight" min="40" max="120" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipHeight" min="40" max="120" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski tip cap — tall</strong>
+              <p>Print it open-side down in PETG. A cap is a cover, not armour: it keeps dings off in the garage and on the trailer, it will not survive hitting a rock on the trail.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKITIPSHORT ============ -->
+          <section class="gen-panel" id="panel-skitipshort" hidden>
+            <h2>Ski tip cap — short</h2>
+            <p class="sub">A cap that drops over the front tip of a snowmobile ski to protect it in storage and on the trailer. Open at the bottom and the back. The inside matches the tip width you enter, so add a few millimetres if your tip is a tight measure.</p>
+            <div class="field">
+              <label>Tip width
+                <span class="val"><input type="number" data-key="tipWidth" data-pair="tipWidth" min="120" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipWidth" min="120" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Tip length
+                <span class="val"><input type="number" data-key="tipLength" data-pair="tipLength" min="100" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipLength" min="100" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Tip height
+                <span class="val"><input type="number" data-key="tipHeight" data-pair="tipHeight" min="40" max="120" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="tipHeight" min="40" max="120" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski tip cap — short</strong>
+              <p>Print it open-side down in PETG. A cap is a cover, not armour: it keeps dings off in the garage and on the trailer, it will not survive hitting a rock on the trail.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKISADDLESTD ============ -->
+          <section class="gen-panel" id="panel-skisaddlestd" hidden>
+            <h2>Ski saddle shim — standard</h2>
+            <p class="sub">A flat shim plate that sits under a ski saddle to take up wear and set the ski level. Bolt holes are in a row down the middle; drill the saddle holes to match.</p>
+            <div class="field">
+              <label>Saddle width
+                <span class="val"><input type="number" data-key="saddleWidth" data-pair="saddleWidth" min="100" max="260" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="saddleWidth" min="100" max="260" step="1" />
+            </div>
+            <div class="field">
+              <label>Saddle length
+                <span class="val"><input type="number" data-key="saddleLength" data-pair="saddleLength" min="100" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="saddleLength" min="100" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Bolt holes
+                <span class="val"><input type="number" data-key="boltHoles" data-pair="boltHoles" min="2" max="6" step="1" /><span class="unit">holes</span></span>
+              </label>
+              <input type="range" data-key="boltHoles" min="2" max="6" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski saddle shim — standard</strong>
+              <p>Print it flat in PETG. Check the shim after the first ride — if the saddle rocks, the shim is too thin; if the bolts will not start, it is too thick.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKISADDLEWIDE ============ -->
+          <section class="gen-panel" id="panel-skisaddlewide" hidden>
+            <h2>Ski saddle shim — wide</h2>
+            <p class="sub">A flat shim plate that sits under a ski saddle to take up wear and set the ski level. Bolt holes are in a row down the middle; drill the saddle holes to match.</p>
+            <div class="field">
+              <label>Saddle width
+                <span class="val"><input type="number" data-key="saddleWidth" data-pair="saddleWidth" min="100" max="260" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="saddleWidth" min="100" max="260" step="1" />
+            </div>
+            <div class="field">
+              <label>Saddle length
+                <span class="val"><input type="number" data-key="saddleLength" data-pair="saddleLength" min="100" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="saddleLength" min="100" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Bolt holes
+                <span class="val"><input type="number" data-key="boltHoles" data-pair="boltHoles" min="2" max="6" step="1" /><span class="unit">holes</span></span>
+              </label>
+              <input type="range" data-key="boltHoles" min="2" max="6" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski saddle shim — wide</strong>
+              <p>Print it flat in PETG. Check the shim after the first ride — if the saddle rocks, the shim is too thin; if the bolts will not start, it is too thick.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKISADDLENARR ============ -->
+          <section class="gen-panel" id="panel-skisaddlenarr" hidden>
+            <h2>Ski saddle shim — narrow</h2>
+            <p class="sub">A flat shim plate that sits under a ski saddle to take up wear and set the ski level. Bolt holes are in a row down the middle; drill the saddle holes to match.</p>
+            <div class="field">
+              <label>Saddle width
+                <span class="val"><input type="number" data-key="saddleWidth" data-pair="saddleWidth" min="100" max="260" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="saddleWidth" min="100" max="260" step="1" />
+            </div>
+            <div class="field">
+              <label>Saddle length
+                <span class="val"><input type="number" data-key="saddleLength" data-pair="saddleLength" min="100" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="saddleLength" min="100" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Bolt holes
+                <span class="val"><input type="number" data-key="boltHoles" data-pair="boltHoles" min="2" max="6" step="1" /><span class="unit">holes</span></span>
+              </label>
+              <input type="range" data-key="boltHoles" min="2" max="6" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski saddle shim — narrow</strong>
+              <p>Print it flat in PETG. Check the shim after the first ride — if the saddle rocks, the shim is too thin; if the bolts will not start, it is too thick.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKISADDLELONG ============ -->
+          <section class="gen-panel" id="panel-skisaddlelong" hidden>
+            <h2>Ski saddle shim — long</h2>
+            <p class="sub">A flat shim plate that sits under a ski saddle to take up wear and set the ski level. Bolt holes are in a row down the middle; drill the saddle holes to match.</p>
+            <div class="field">
+              <label>Saddle width
+                <span class="val"><input type="number" data-key="saddleWidth" data-pair="saddleWidth" min="100" max="260" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="saddleWidth" min="100" max="260" step="1" />
+            </div>
+            <div class="field">
+              <label>Saddle length
+                <span class="val"><input type="number" data-key="saddleLength" data-pair="saddleLength" min="100" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="saddleLength" min="100" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Bolt holes
+                <span class="val"><input type="number" data-key="boltHoles" data-pair="boltHoles" min="2" max="6" step="1" /><span class="unit">holes</span></span>
+              </label>
+              <input type="range" data-key="boltHoles" min="2" max="6" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski saddle shim — long</strong>
+              <p>Print it flat in PETG. Check the shim after the first ride — if the saddle rocks, the shim is too thin; if the bolts will not start, it is too thick.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKISADDLESHORT ============ -->
+          <section class="gen-panel" id="panel-skisaddleshort" hidden>
+            <h2>Ski saddle shim — short</h2>
+            <p class="sub">A flat shim plate that sits under a ski saddle to take up wear and set the ski level. Bolt holes are in a row down the middle; drill the saddle holes to match.</p>
+            <div class="field">
+              <label>Saddle width
+                <span class="val"><input type="number" data-key="saddleWidth" data-pair="saddleWidth" min="100" max="260" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="saddleWidth" min="100" max="260" step="1" />
+            </div>
+            <div class="field">
+              <label>Saddle length
+                <span class="val"><input type="number" data-key="saddleLength" data-pair="saddleLength" min="100" max="300" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="saddleLength" min="100" max="300" step="1" />
+            </div>
+            <div class="field">
+              <label>Bolt holes
+                <span class="val"><input type="number" data-key="boltHoles" data-pair="boltHoles" min="2" max="6" step="1" /><span class="unit">holes</span></span>
+              </label>
+              <input type="range" data-key="boltHoles" min="2" max="6" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski saddle shim — short</strong>
+              <p>Print it flat in PETG. Check the shim after the first ride — if the saddle rocks, the shim is too thin; if the bolts will not start, it is too thick.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKIBOLTSTD ============ -->
+          <section class="gen-panel" id="panel-skiboltstd" hidden>
+            <h2>Ski bolt spacer — standard</h2>
+            <p class="sub">A flat ring spacer that sets the gap between a ski bolt head and the saddle, or between stacked washers. The inside matches your bolt; the outside is the bearing face.</p>
+            <div class="field">
+              <label>Spacer outside diameter
+                <span class="val"><input type="number" data-key="spacerOuter" data-pair="spacerOuter" min="24" max="60" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerOuter" min="24" max="60" step="1" />
+            </div>
+            <div class="field">
+              <label>Spacer inside diameter
+                <span class="val"><input type="number" data-key="spacerInner" data-pair="spacerInner" min="8" max="16" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerInner" min="8" max="16" step="1" />
+            </div>
+            <div class="field">
+              <label>Spacer thickness
+                <span class="val"><input type="number" data-key="spacerThick" data-pair="spacerThick" min="3" max="15" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerThick" min="3" max="15" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski bolt spacer — standard</strong>
+              <p>Print it flat in PETG. Measure your bolt shank, not the head — the inside diameter is the shank size plus a little clearance.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKIBOLTTHICK ============ -->
+          <section class="gen-panel" id="panel-skiboltthick" hidden>
+            <h2>Ski bolt spacer — thick</h2>
+            <p class="sub">A flat ring spacer that sets the gap between a ski bolt head and the saddle, or between stacked washers. The inside matches your bolt; the outside is the bearing face.</p>
+            <div class="field">
+              <label>Spacer outside diameter
+                <span class="val"><input type="number" data-key="spacerOuter" data-pair="spacerOuter" min="24" max="60" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerOuter" min="24" max="60" step="1" />
+            </div>
+            <div class="field">
+              <label>Spacer inside diameter
+                <span class="val"><input type="number" data-key="spacerInner" data-pair="spacerInner" min="8" max="16" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerInner" min="8" max="16" step="1" />
+            </div>
+            <div class="field">
+              <label>Spacer thickness
+                <span class="val"><input type="number" data-key="spacerThick" data-pair="spacerThick" min="3" max="15" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerThick" min="3" max="15" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski bolt spacer — thick</strong>
+              <p>Print it flat in PETG. Measure your bolt shank, not the head — the inside diameter is the shank size plus a little clearance.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKIBOLTTHIN ============ -->
+          <section class="gen-panel" id="panel-skiboltthin" hidden>
+            <h2>Ski bolt spacer — thin</h2>
+            <p class="sub">A flat ring spacer that sets the gap between a ski bolt head and the saddle, or between stacked washers. The inside matches your bolt; the outside is the bearing face.</p>
+            <div class="field">
+              <label>Spacer outside diameter
+                <span class="val"><input type="number" data-key="spacerOuter" data-pair="spacerOuter" min="24" max="60" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerOuter" min="24" max="60" step="1" />
+            </div>
+            <div class="field">
+              <label>Spacer inside diameter
+                <span class="val"><input type="number" data-key="spacerInner" data-pair="spacerInner" min="8" max="16" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerInner" min="8" max="16" step="1" />
+            </div>
+            <div class="field">
+              <label>Spacer thickness
+                <span class="val"><input type="number" data-key="spacerThick" data-pair="spacerThick" min="3" max="15" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerThick" min="3" max="15" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski bolt spacer — thin</strong>
+              <p>Print it flat in PETG. Measure your bolt shank, not the head — the inside diameter is the shank size plus a little clearance.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKIBOLTBIG ============ -->
+          <section class="gen-panel" id="panel-skiboltbig" hidden>
+            <h2>Ski bolt spacer — big</h2>
+            <p class="sub">A flat ring spacer that sets the gap between a ski bolt head and the saddle, or between stacked washers. The inside matches your bolt; the outside is the bearing face.</p>
+            <div class="field">
+              <label>Spacer outside diameter
+                <span class="val"><input type="number" data-key="spacerOuter" data-pair="spacerOuter" min="24" max="60" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerOuter" min="24" max="60" step="1" />
+            </div>
+            <div class="field">
+              <label>Spacer inside diameter
+                <span class="val"><input type="number" data-key="spacerInner" data-pair="spacerInner" min="8" max="16" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerInner" min="8" max="16" step="1" />
+            </div>
+            <div class="field">
+              <label>Spacer thickness
+                <span class="val"><input type="number" data-key="spacerThick" data-pair="spacerThick" min="3" max="15" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerThick" min="3" max="15" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski bolt spacer — big</strong>
+              <p>Print it flat in PETG. Measure your bolt shank, not the head — the inside diameter is the shank size plus a little clearance.</p>
+            </div>
+          </section>
+
+          <!-- ============ SKIBOLTSMALL ============ -->
+          <section class="gen-panel" id="panel-skiboltsmall" hidden>
+            <h2>Ski bolt spacer — small</h2>
+            <p class="sub">A flat ring spacer that sets the gap between a ski bolt head and the saddle, or between stacked washers. The inside matches your bolt; the outside is the bearing face.</p>
+            <div class="field">
+              <label>Spacer outside diameter
+                <span class="val"><input type="number" data-key="spacerOuter" data-pair="spacerOuter" min="24" max="60" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerOuter" min="24" max="60" step="1" />
+            </div>
+            <div class="field">
+              <label>Spacer inside diameter
+                <span class="val"><input type="number" data-key="spacerInner" data-pair="spacerInner" min="8" max="16" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerInner" min="8" max="16" step="1" />
+            </div>
+            <div class="field">
+              <label>Spacer thickness
+                <span class="val"><input type="number" data-key="spacerThick" data-pair="spacerThick" min="3" max="15" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="spacerThick" min="3" max="15" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — ski bolt spacer — small</strong>
+              <p>Print it flat in PETG. Measure your bolt shank, not the head — the inside diameter is the shank size plus a little clearance.</p>
+            </div>
+          </section>
+
+          <!-- ============ HANDGUARDSTD ============ -->
+          <section class="gen-panel" id="panel-handguardstd" hidden>
+            <h2>Handguard — standard</h2>
+            <p class="sub">A wind guard that mounts ahead of a snowmobile handlebar grip to keep wind and branches off your hand. Open at the back where your hand goes in. Mounts to the bar end or the lever perch — drill the mount holes to suit your bars.</p>
+            <div class="field">
+              <label>Guard width
+                <span class="val"><input type="number" data-key="guardWidth" data-pair="guardWidth" min="100" max="220" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardWidth" min="100" max="220" step="1" />
+            </div>
+            <div class="field">
+              <label>Guard length
+                <span class="val"><input type="number" data-key="guardLength" data-pair="guardLength" min="120" max="320" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardLength" min="120" max="320" step="1" />
+            </div>
+            <div class="field">
+              <label>Guard height
+                <span class="val"><input type="number" data-key="guardHeight" data-pair="guardHeight" min="50" max="140" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardHeight" min="50" max="140" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — handguard — standard</strong>
+              <p>Print it open-side down in PETG or ASA. A printed guard is a wind and brush guard, not a crash guard: it will crack before your hand does, which is the point.</p>
+            </div>
+          </section>
+
+          <!-- ============ HANDGUARDTALL ============ -->
+          <section class="gen-panel" id="panel-handguardtall" hidden>
+            <h2>Handguard — tall</h2>
+            <p class="sub">A wind guard that mounts ahead of a snowmobile handlebar grip to keep wind and branches off your hand. Open at the back where your hand goes in. Mounts to the bar end or the lever perch — drill the mount holes to suit your bars.</p>
+            <div class="field">
+              <label>Guard width
+                <span class="val"><input type="number" data-key="guardWidth" data-pair="guardWidth" min="100" max="220" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardWidth" min="100" max="220" step="1" />
+            </div>
+            <div class="field">
+              <label>Guard length
+                <span class="val"><input type="number" data-key="guardLength" data-pair="guardLength" min="120" max="320" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardLength" min="120" max="320" step="1" />
+            </div>
+            <div class="field">
+              <label>Guard height
+                <span class="val"><input type="number" data-key="guardHeight" data-pair="guardHeight" min="50" max="140" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardHeight" min="50" max="140" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — handguard — tall</strong>
+              <p>Print it open-side down in PETG or ASA. A printed guard is a wind and brush guard, not a crash guard: it will crack before your hand does, which is the point.</p>
+            </div>
+          </section>
+
+          <!-- ============ HANDGUARDSHORT ============ -->
+          <section class="gen-panel" id="panel-handguardshort" hidden>
+            <h2>Handguard — short</h2>
+            <p class="sub">A wind guard that mounts ahead of a snowmobile handlebar grip to keep wind and branches off your hand. Open at the back where your hand goes in. Mounts to the bar end or the lever perch — drill the mount holes to suit your bars.</p>
+            <div class="field">
+              <label>Guard width
+                <span class="val"><input type="number" data-key="guardWidth" data-pair="guardWidth" min="100" max="220" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardWidth" min="100" max="220" step="1" />
+            </div>
+            <div class="field">
+              <label>Guard length
+                <span class="val"><input type="number" data-key="guardLength" data-pair="guardLength" min="120" max="320" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardLength" min="120" max="320" step="1" />
+            </div>
+            <div class="field">
+              <label>Guard height
+                <span class="val"><input type="number" data-key="guardHeight" data-pair="guardHeight" min="50" max="140" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardHeight" min="50" max="140" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — handguard — short</strong>
+              <p>Print it open-side down in PETG or ASA. A printed guard is a wind and brush guard, not a crash guard: it will crack before your hand does, which is the point.</p>
+            </div>
+          </section>
+
+          <!-- ============ HANDGUARDWIDE ============ -->
+          <section class="gen-panel" id="panel-handguardwide" hidden>
+            <h2>Handguard — wide</h2>
+            <p class="sub">A wind guard that mounts ahead of a snowmobile handlebar grip to keep wind and branches off your hand. Open at the back where your hand goes in. Mounts to the bar end or the lever perch — drill the mount holes to suit your bars.</p>
+            <div class="field">
+              <label>Guard width
+                <span class="val"><input type="number" data-key="guardWidth" data-pair="guardWidth" min="100" max="220" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardWidth" min="100" max="220" step="1" />
+            </div>
+            <div class="field">
+              <label>Guard length
+                <span class="val"><input type="number" data-key="guardLength" data-pair="guardLength" min="120" max="320" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardLength" min="120" max="320" step="1" />
+            </div>
+            <div class="field">
+              <label>Guard height
+                <span class="val"><input type="number" data-key="guardHeight" data-pair="guardHeight" min="50" max="140" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardHeight" min="50" max="140" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — handguard — wide</strong>
+              <p>Print it open-side down in PETG or ASA. A printed guard is a wind and brush guard, not a crash guard: it will crack before your hand does, which is the point.</p>
+            </div>
+          </section>
+
+          <!-- ============ HANDGUARDNARR ============ -->
+          <section class="gen-panel" id="panel-handguardnarr" hidden>
+            <h2>Handguard — narrow</h2>
+            <p class="sub">A wind guard that mounts ahead of a snowmobile handlebar grip to keep wind and branches off your hand. Open at the back where your hand goes in. Mounts to the bar end or the lever perch — drill the mount holes to suit your bars.</p>
+            <div class="field">
+              <label>Guard width
+                <span class="val"><input type="number" data-key="guardWidth" data-pair="guardWidth" min="100" max="220" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardWidth" min="100" max="220" step="1" />
+            </div>
+            <div class="field">
+              <label>Guard length
+                <span class="val"><input type="number" data-key="guardLength" data-pair="guardLength" min="120" max="320" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardLength" min="120" max="320" step="1" />
+            </div>
+            <div class="field">
+              <label>Guard height
+                <span class="val"><input type="number" data-key="guardHeight" data-pair="guardHeight" min="50" max="140" step="1" /><span class="unit">mm</span></span>
+              </label>
+              <input type="range" data-key="guardHeight" min="50" max="140" step="1" />
+            </div>
+            <div class="print-note">
+              <strong>Print note — handguard — narrow</strong>
+              <p>Print it open-side down in PETG or ASA. A printed guard is a wind and brush guard, not a crash guard: it will crack before your hand does, which is the point.</p>
+            </div>
+          </section>
+
         </div>
 
         <div>
@@ -16466,7 +17337,7 @@ var ALL_GENS = ["reducer", "adapter", "bracket", "hose", "flange", "battery", "v
   "ballrack", "batholder", "gloveholder", "sporthelmet", "skibootholder", "skateboard", "rollerskate", "bikehelmet", "bikepump", "tubeholder", "yogamat", "foamroller", "bandholder", "jumprope", "dumbbellrack",
   "toyorg", "plushholder", "kidshelf", "crayonorg", "lunchbox", "waterbottle", "lampbracket", "deskorg", "printerstand", "paperorg", "calendarholder", "clockmount", "framehanger", "mirrorbracket", "whiteboard",
   "hardhat", "vesthook", "workglove", "earmuff", "respirator", "eyewash", "lockout", "clipboard", "blueprint", "planrack", "lasermount", "bucketcaddy", "toterack", "saddlerack", "saltlick",
-  "motohelmet", "goggleholder", "divehanger", "paddleclip", "hatrack", "guitarholder", "drumstick", "sheetmusic", "micholder", "camholder", "tripodholder", "ringlight", "snowwindclip", "snowvisorcord", "snowstrapkeeper", "snowwireguide", "snowtetherpark", "snowbelthook", "snowbungeepark", "snowglovehook", "snowtooltray", "snowcardtray", "snowoiltray", "snowgoggleshelf", "snowvisorshelf", "snowwarmershelf", "snowkeyhook", "snowcoverhook", "snowhelmethook", "snowpackhook", "snowropeguide", "snowwhipclip", "snowflagclip", "snowplugtray", "snowfusetray", "snowboottray", "snowhelmetshelf", "snowgearshelf", "snowstandblock", "snowchockblock", "snowrampblock", "snowbagspacer"];
+  "motohelmet", "goggleholder", "divehanger", "paddleclip", "hatrack", "guitarholder", "drumstick", "sheetmusic", "micholder", "camholder", "tripodholder", "ringlight", "snowwindclip", "snowvisorcord", "snowstrapkeeper", "snowwireguide", "snowtetherpark", "snowbelthook", "snowbungeepark", "snowglovehook", "snowtooltray", "snowcardtray", "snowoiltray", "snowgoggleshelf", "snowvisorshelf", "snowwarmershelf", "snowkeyhook", "snowcoverhook", "snowhelmethook", "snowpackhook", "snowropeguide", "snowwhipclip", "snowflagclip", "snowplugtray", "snowfusetray", "snowboottray", "snowhelmetshelf", "snowgearshelf", "snowstandblock", "snowchockblock", "snowrampblock", "snowbagspacer", "skiskinstd", "skiskinwide", "skiskinnarr", "skiskinmtn", "skiskintrail", "skiloopstd", "skilooptall", "skiloopshort", "skiloophd", "skiloopwide", "skitipstd", "skitipwide", "skitipnarr", "skitiptall", "skitipshort", "skisaddlestd", "skisaddlewide", "skisaddlenarr", "skisaddlelong", "skisaddleshort", "skiboltstd", "skiboltthick", "skiboltthin", "skiboltbig", "skiboltsmall", "handguardstd", "handguardtall", "handguardshort", "handguardwide", "handguardnarr"];
 var state = {
   active: "reducer",
   reducer: { mode:"rr", inlet:100, outlet:75, outletSq:100, length:120, wall:3 },
@@ -16998,7 +17869,37 @@ var state = {
   snowchockblock: { length:140, width:90, height:70 },
   snowrampblock: { length:120, width:85, height:60 },
   snowbagspacer: { length:80, width:55, height:16 },
-  ringlight: { ringDia:360, armLength:190, plateHeight:200 }
+  ringlight: { ringDia:360, armLength:190, plateHeight:200 },
+  skiskinstd: { skiWidth:180, skinLength:400, boltHoles:4 },
+  skiskinwide: { skiWidth:240, skinLength:400, boltHoles:4 },
+  skiskinnarr: { skiWidth:150, skinLength:400, boltHoles:4 },
+  skiskinmtn: { skiWidth:210, skinLength:500, boltHoles:4 },
+  skiskintrail: { skiWidth:180, skinLength:320, boltHoles:4 },
+  skiloopstd: { loopLength:250, wireDia:12, hookRadius:50 },
+  skilooptall: { loopLength:350, wireDia:12, hookRadius:50 },
+  skiloopshort: { loopLength:180, wireDia:12, hookRadius:50 },
+  skiloophd: { loopLength:250, wireDia:16, hookRadius:50 },
+  skiloopwide: { loopLength:250, wireDia:12, hookRadius:70 },
+  skitipstd: { tipWidth:180, tipLength:180, tipHeight:60 },
+  skitipwide: { tipWidth:240, tipLength:180, tipHeight:60 },
+  skitipnarr: { tipWidth:150, tipLength:180, tipHeight:60 },
+  skitiptall: { tipWidth:180, tipLength:180, tipHeight:100 },
+  skitipshort: { tipWidth:180, tipLength:120, tipHeight:60 },
+  skisaddlestd: { saddleWidth:180, saddleLength:200, boltHoles:4 },
+  skisaddlewide: { saddleWidth:230, saddleLength:200, boltHoles:4 },
+  skisaddlenarr: { saddleWidth:130, saddleLength:200, boltHoles:4 },
+  skisaddlelong: { saddleWidth:180, saddleLength:280, boltHoles:4 },
+  skisaddleshort: { saddleWidth:180, saddleLength:130, boltHoles:4 },
+  skiboltstd: { spacerOuter:36, spacerInner:12, spacerThick:6 },
+  skiboltthick: { spacerOuter:36, spacerInner:12, spacerThick:12 },
+  skiboltthin: { spacerOuter:36, spacerInner:12, spacerThick:3 },
+  skiboltbig: { spacerOuter:54, spacerInner:12, spacerThick:6 },
+  skiboltsmall: { spacerOuter:26, spacerInner:8, spacerThick:6 },
+  handguardstd: { guardWidth:150, guardLength:220, guardHeight:90 },
+  handguardtall: { guardWidth:150, guardLength:220, guardHeight:130 },
+  handguardshort: { guardWidth:150, guardLength:220, guardHeight:60 },
+  handguardwide: { guardWidth:200, guardLength:220, guardHeight:90 },
+  handguardnarr: { guardWidth:120, guardLength:220, guardHeight:90 },
 };
 var warnings = [];
 
@@ -17087,6 +17988,99 @@ function loftGeometry(ringFn, steps, seg){
   return geomFromTris(pos);
 }
 function smooth(t){ return t * t * (3 - 2 * t); }
+
+
+/* ---------------- Snowmobile / ATV template builders ----------------
+   Shared parametric shapes used by the snowmobile and ATV makers below.
+   Each returns an array of THREE geometries, y-up from 0. */
+function tplBox(sx, sy, sz, x, y, z){ var g = new THREE.BoxGeometry(sx, sy, sz); g.translate(x, y, z); return g; }
+function tplPlate(a){ /* flat plate with bolt holes, lying flat, y 0..t */
+  var g = plateWithHoles(a.w, a.h, a.t, a.holeDia, a.count);
+  g.rotateX(Math.PI / 2); g.translate(0, 0, -a.h / 2);
+  return [g];
+}
+function tplChannel(a){ /* floor + two side rails, bolt holes down the floor */
+  var geos = [];
+  var floor = plateWithHoles(a.L, a.W, a.thick, a.holeDia, a.holes);
+  floor.rotateX(Math.PI / 2); floor.translate(0, 0, -a.W / 2);
+  geos.push(floor);
+  [-1, 1].forEach(function(sd){
+    geos.push(tplBox(a.L, a.railH, 12, 0, a.thick + a.railH / 2, sd * (a.W / 2 - 6)));
+  });
+  return geos;
+}
+function tplBracket(a){ /* vertical plate + horizontal arm (L-bracket) */
+  var geos = [];
+  geos.push(plateWithHoles(a.w, a.h, a.t, a.holeDia, a.count));
+  geos.push(tplBox(a.w, a.t, a.arm, 0, a.t / 2, a.arm / 2));
+  return geos;
+}
+function tplClamp(a){ /* base plate + two posts + half-round cradle on top */
+  var geos = [];
+  var plateW = a.boltSpacing + 44;
+  var plate = plateWithHoles(plateW, 54, 5, 6.5, 2);
+  plate.rotateX(Math.PI / 2); plate.translate(0, 0, -27);
+  geos.push(plate);
+  var postX = a.tubeDia / 2 + 9;
+  [-1, 1].forEach(function(sd){
+    geos.push(tplBox(8, a.height, 10, sd * postX, 5 + a.height / 2, 0));
+  });
+  geos.push(tplBox(postX * 2 + 8, 6, 10, 0, 5 + a.height - 3, 0));
+  var cradle = new THREE.TorusGeometry(a.tubeDia / 2 + 2.5, 3.5, 10, 36, Math.PI * 2);
+  cradle.translate(0, 5 + a.height, 0);
+  geos.push(cradle);
+  return { geos: geos, extra: { plateW: plateW } };
+}
+function tplCover(a){ /* open box: top + two sides + back, open at bottom/front */
+  var geos = [];
+  geos.push(tplBox(a.L, a.wall, a.W, 0, a.H - a.wall / 2, 0));
+  [-1, 1].forEach(function(sd){
+    geos.push(tplBox(a.L, a.H, a.wall, 0, a.H / 2, sd * (a.W / 2 - a.wall / 2)));
+  });
+  geos.push(tplBox(a.wall, a.H, a.W, -(a.L / 2 - a.wall / 2), a.H / 2, 0));
+  return geos;
+}
+function tplBin(a){ /* storage box: floor + four walls, open at the top */
+  var geos = [];
+  geos.push(tplBox(a.L, a.wall, a.W, 0, a.wall / 2, 0));
+  [-1, 1].forEach(function(sd){
+    geos.push(tplBox(a.L, a.H, a.wall, 0, a.H / 2, sd * (a.W / 2 - a.wall / 2)));
+    geos.push(tplBox(a.wall, a.H, a.W - 2 * a.wall, sd * (a.L / 2 - a.wall / 2), a.H / 2, 0));
+  });
+  return geos;
+}
+function tplHook(a){ /* closed hanging loop + two shanks (one long, one short) */
+  var geos = [];
+  var r = a.hookR;
+  var loop = new THREE.TorusGeometry(r, a.wireDia / 2, 10, 36, Math.PI * 2);
+  loop.translate(0, r, 0);
+  geos.push(loop);
+  geos.push(tplBox(a.wireDia, a.len - r, a.wireDia, -r, r + (a.len - r) / 2, 0));
+  geos.push(tplBox(a.wireDia, (a.len - r) * 0.6, a.wireDia, r, r + (a.len - r) * 0.3, 0));
+  return geos;
+}
+function tplRail(a){ /* long bar with N square pegs on top */
+  var geos = [tplBox(a.L, 6, 24, 0, 3, 0)];
+  var n = Math.max(1, Math.round(a.pegs));
+  for(var i = 0; i < n; i++){
+    var x = n === 1 ? 0 : -a.L / 2 + 20 + i * (a.L - 40) / (n - 1);
+    geos.push(tplBox(a.peg, a.pegH, a.peg, x, 6 + a.pegH / 2, 0));
+  }
+  return geos;
+}
+function tplRing(a){ /* flat ring / spacer, y 0..thick */
+  return [ringGeo(a.outerDia / 2, a.innerDia / 2, a.thick)];
+}
+function tplPost(a){ /* base plate + vertical round post */
+  var geos = [];
+  var base = plateWithHoles(a.baseW, a.baseW, 5, a.holeDia, a.holes);
+  base.rotateX(Math.PI / 2); base.translate(0, 0, -a.baseW / 2);
+  geos.push(base);
+  var post = new THREE.CylinderGeometry(a.postDia / 2, a.postDia / 2, a.H, 24);
+  post.translate(0, 5 + a.H / 2, 0);
+  geos.push(post);
+  return geos;
+}
 
 /* ---------------- Part builders ---------------- */
 function buildReducer(p){
@@ -25705,7 +26699,37 @@ var COLORS = { reducer: 0xd96a24, adapter: 0x7d99a8, bracket: 0x565e66, hose: 0x
   tripodholder: 0x78909c,
   snowwindclip: 0x4f90b0, snowvisorcord: 0x4f90b0, snowstrapkeeper: 0x4f90b0, snowwireguide: 0x4f90b0, snowtetherpark: 0x4f90b0, snowbelthook: 0x4f90b0, snowbungeepark: 0x4f90b0, snowglovehook: 0x4f90b0, snowtooltray: 0x4f90b0, snowcardtray: 0x4f90b0, snowoiltray: 0x4f90b0, snowgoggleshelf: 0x4f90b0, snowvisorshelf: 0x4f90b0, snowwarmershelf: 0x4f90b0, snowbagspacer: 0x4f90b0,
   snowkeyhook: 0x4f90b0, snowcoverhook: 0x4f90b0, snowhelmethook: 0x4f90b0, snowpackhook: 0x4f90b0, snowropeguide: 0x4f90b0, snowwhipclip: 0x4f90b0, snowflagclip: 0x4f90b0, snowplugtray: 0x4f90b0, snowfusetray: 0x4f90b0, snowboottray: 0x4f90b0, snowhelmetshelf: 0x4f90b0, snowgearshelf: 0x4f90b0, snowstandblock: 0x4f90b0, snowchockblock: 0x4f90b0, snowrampblock: 0x4f90b0,
-  ringlight: 0xffd54f };
+  ringlight: 0xffd54f,
+  skiskinstd: 0x00838f,
+  skiskinwide: 0xd84315,
+  skiskinnarr: 0x2e7d32,
+  skiskinmtn: 0x1565c0,
+  skiskintrail: 0x6a1b9a,
+  skiloopstd: 0xef6c00,
+  skilooptall: 0x455a64,
+  skiloopshort: 0x00897b,
+  skiloophd: 0xad1457,
+  skiloopwide: 0x5d4037,
+  skitipstd: 0x33691e,
+  skitipwide: 0x0277bd,
+  skitipnarr: 0xbf360c,
+  skitiptall: 0x37474f,
+  skitipshort: 0xf9a825,
+  skisaddlestd: 0x00695c,
+  skisaddlewide: 0x00838f,
+  skisaddlenarr: 0xd84315,
+  skisaddlelong: 0x2e7d32,
+  skisaddleshort: 0x1565c0,
+  skiboltstd: 0x6a1b9a,
+  skiboltthick: 0xef6c00,
+  skiboltthin: 0x455a64,
+  skiboltbig: 0x00897b,
+  skiboltsmall: 0xad1457,
+  handguardstd: 0x5d4037,
+  handguardtall: 0x33691e,
+  handguardshort: 0x0277bd,
+  handguardwide: 0xbf360c,
+  handguardnarr: 0x37474f, };
 
 function clearGroup(g){
   while(g.children.length){
@@ -25719,6 +26743,158 @@ function clearGroup(g){
 /* Build the part for the maker tab that is selected right now, from the
    numbers currently in that maker's fields. This one function feeds the
    on-screen 3D preview, the measurements, and the print checks. */
+function buildSkiskinstd(p){
+  warnings = [];
+  var geos = tplChannel({L: p.skinLength, W: p.skiWidth, railH: 11, thick: 4, holes: p.boltHoles, holeDia: 5.5});
+  return { geos: geos, name: "Ski skin — standard", extra: {} };
+}
+function buildSkiskinwide(p){
+  warnings = [];
+  var geos = tplChannel({L: p.skinLength, W: p.skiWidth, railH: 11, thick: 4, holes: p.boltHoles, holeDia: 5.5});
+  return { geos: geos, name: "Ski skin — wide", extra: {} };
+}
+function buildSkiskinnarr(p){
+  warnings = [];
+  var geos = tplChannel({L: p.skinLength, W: p.skiWidth, railH: 11, thick: 4, holes: p.boltHoles, holeDia: 5.5});
+  return { geos: geos, name: "Ski skin — narrow", extra: {} };
+}
+function buildSkiskinmtn(p){
+  warnings = [];
+  var geos = tplChannel({L: p.skinLength, W: p.skiWidth, railH: 11, thick: 4, holes: p.boltHoles, holeDia: 5.5});
+  return { geos: geos, name: "Ski skin — mountain", extra: {} };
+}
+function buildSkiskintrail(p){
+  warnings = [];
+  var geos = tplChannel({L: p.skinLength, W: p.skiWidth, railH: 11, thick: 4, holes: p.boltHoles, holeDia: 5.5});
+  return { geos: geos, name: "Ski skin — trail", extra: {} };
+}
+function buildSkiloopstd(p){
+  warnings = [];
+  var geos = tplHook({len: p.loopLength, wireDia: p.wireDia, hookR: p.hookRadius});
+  return { geos: geos, name: "Ski loop — standard", extra: {} };
+}
+function buildSkilooptall(p){
+  warnings = [];
+  var geos = tplHook({len: p.loopLength, wireDia: p.wireDia, hookR: p.hookRadius});
+  return { geos: geos, name: "Ski loop — tall", extra: {} };
+}
+function buildSkiloopshort(p){
+  warnings = [];
+  var geos = tplHook({len: p.loopLength, wireDia: p.wireDia, hookR: p.hookRadius});
+  return { geos: geos, name: "Ski loop — short", extra: {} };
+}
+function buildSkiloophd(p){
+  warnings = [];
+  var geos = tplHook({len: p.loopLength, wireDia: p.wireDia, hookR: p.hookRadius});
+  return { geos: geos, name: "Ski loop — heavy duty", extra: {} };
+}
+function buildSkiloopwide(p){
+  warnings = [];
+  var geos = tplHook({len: p.loopLength, wireDia: p.wireDia, hookR: p.hookRadius});
+  return { geos: geos, name: "Ski loop — wide", extra: {} };
+}
+function buildSkitipstd(p){
+  warnings = [];
+  var geos = tplCover({L: p.tipLength, W: p.tipWidth, H: p.tipHeight, wall: 4});
+  return { geos: geos, name: "Ski tip cap — standard", extra: {} };
+}
+function buildSkitipwide(p){
+  warnings = [];
+  var geos = tplCover({L: p.tipLength, W: p.tipWidth, H: p.tipHeight, wall: 4});
+  return { geos: geos, name: "Ski tip cap — wide", extra: {} };
+}
+function buildSkitipnarr(p){
+  warnings = [];
+  var geos = tplCover({L: p.tipLength, W: p.tipWidth, H: p.tipHeight, wall: 4});
+  return { geos: geos, name: "Ski tip cap — narrow", extra: {} };
+}
+function buildSkitiptall(p){
+  warnings = [];
+  var geos = tplCover({L: p.tipLength, W: p.tipWidth, H: p.tipHeight, wall: 4});
+  return { geos: geos, name: "Ski tip cap — tall", extra: {} };
+}
+function buildSkitipshort(p){
+  warnings = [];
+  var geos = tplCover({L: p.tipLength, W: p.tipWidth, H: p.tipHeight, wall: 4});
+  return { geos: geos, name: "Ski tip cap — short", extra: {} };
+}
+
+function buildSkisaddlestd(p){
+  warnings = [];
+  var geos = tplPlate({w: p.saddleLength, h: p.saddleWidth, t: 5, holeDia: 6.5, count: p.boltHoles});
+  return { geos: geos, name: "Ski saddle shim — standard", extra: {} };
+}
+function buildSkisaddlewide(p){
+  warnings = [];
+  var geos = tplPlate({w: p.saddleLength, h: p.saddleWidth, t: 5, holeDia: 6.5, count: p.boltHoles});
+  return { geos: geos, name: "Ski saddle shim — wide", extra: {} };
+}
+function buildSkisaddlenarr(p){
+  warnings = [];
+  var geos = tplPlate({w: p.saddleLength, h: p.saddleWidth, t: 5, holeDia: 6.5, count: p.boltHoles});
+  return { geos: geos, name: "Ski saddle shim — narrow", extra: {} };
+}
+function buildSkisaddlelong(p){
+  warnings = [];
+  var geos = tplPlate({w: p.saddleLength, h: p.saddleWidth, t: 5, holeDia: 6.5, count: p.boltHoles});
+  return { geos: geos, name: "Ski saddle shim — long", extra: {} };
+}
+function buildSkisaddleshort(p){
+  warnings = [];
+  var geos = tplPlate({w: p.saddleLength, h: p.saddleWidth, t: 5, holeDia: 6.5, count: p.boltHoles});
+  return { geos: geos, name: "Ski saddle shim — short", extra: {} };
+}
+function buildSkiboltstd(p){
+  warnings = [];
+  var geos = tplRing({outerDia: p.spacerOuter, innerDia: p.spacerInner, thick: p.spacerThick});
+  return { geos: geos, name: "Ski bolt spacer — standard", extra: {} };
+}
+function buildSkiboltthick(p){
+  warnings = [];
+  var geos = tplRing({outerDia: p.spacerOuter, innerDia: p.spacerInner, thick: p.spacerThick});
+  return { geos: geos, name: "Ski bolt spacer — thick", extra: {} };
+}
+function buildSkiboltthin(p){
+  warnings = [];
+  var geos = tplRing({outerDia: p.spacerOuter, innerDia: p.spacerInner, thick: p.spacerThick});
+  return { geos: geos, name: "Ski bolt spacer — thin", extra: {} };
+}
+function buildSkiboltbig(p){
+  warnings = [];
+  var geos = tplRing({outerDia: p.spacerOuter, innerDia: p.spacerInner, thick: p.spacerThick});
+  return { geos: geos, name: "Ski bolt spacer — big", extra: {} };
+}
+function buildSkiboltsmall(p){
+  warnings = [];
+  var geos = tplRing({outerDia: p.spacerOuter, innerDia: p.spacerInner, thick: p.spacerThick});
+  return { geos: geos, name: "Ski bolt spacer — small", extra: {} };
+}
+function buildHandguardstd(p){
+  warnings = [];
+  var geos = tplCover({L: p.guardLength, W: p.guardWidth, H: p.guardHeight, wall: 4});
+  return { geos: geos, name: "Handguard — standard", extra: {} };
+}
+function buildHandguardtall(p){
+  warnings = [];
+  var geos = tplCover({L: p.guardLength, W: p.guardWidth, H: p.guardHeight, wall: 4});
+  return { geos: geos, name: "Handguard — tall", extra: {} };
+}
+function buildHandguardshort(p){
+  warnings = [];
+  var geos = tplCover({L: p.guardLength, W: p.guardWidth, H: p.guardHeight, wall: 4});
+  return { geos: geos, name: "Handguard — short", extra: {} };
+}
+function buildHandguardwide(p){
+  warnings = [];
+  var geos = tplCover({L: p.guardLength, W: p.guardWidth, H: p.guardHeight, wall: 4});
+  return { geos: geos, name: "Handguard — wide", extra: {} };
+}
+function buildHandguardnarr(p){
+  warnings = [];
+  var geos = tplCover({L: p.guardLength, W: p.guardWidth, H: p.guardHeight, wall: 4});
+  return { geos: geos, name: "Handguard — narrow", extra: {} };
+}
+
 function buildCurrent(){
   var gen = state.active;
   if(gen === "reducer") return buildReducer(state.reducer);
@@ -26221,6 +27397,36 @@ function buildCurrent(){
   if(gen === "tripodholder") return buildTripodholder(state.tripodholder);
   if(gen === "ringlight") return buildRinglight(state.ringlight);
   if(SNOW_MAKERS[gen]) return buildSnowMaker(gen, state[gen]);
+  if(gen === "skiskinstd") return buildSkiskinstd(state.skiskinstd);
+  if(gen === "skiskinwide") return buildSkiskinwide(state.skiskinwide);
+  if(gen === "skiskinnarr") return buildSkiskinnarr(state.skiskinnarr);
+  if(gen === "skiskinmtn") return buildSkiskinmtn(state.skiskinmtn);
+  if(gen === "skiskintrail") return buildSkiskintrail(state.skiskintrail);
+  if(gen === "skiloopstd") return buildSkiloopstd(state.skiloopstd);
+  if(gen === "skilooptall") return buildSkilooptall(state.skilooptall);
+  if(gen === "skiloopshort") return buildSkiloopshort(state.skiloopshort);
+  if(gen === "skiloophd") return buildSkiloophd(state.skiloophd);
+  if(gen === "skiloopwide") return buildSkiloopwide(state.skiloopwide);
+  if(gen === "skitipstd") return buildSkitipstd(state.skitipstd);
+  if(gen === "skitipwide") return buildSkitipwide(state.skitipwide);
+  if(gen === "skitipnarr") return buildSkitipnarr(state.skitipnarr);
+  if(gen === "skitiptall") return buildSkitiptall(state.skitiptall);
+  if(gen === "skitipshort") return buildSkitipshort(state.skitipshort);
+  if(gen === "skisaddlestd") return buildSkisaddlestd(state.skisaddlestd);
+  if(gen === "skisaddlewide") return buildSkisaddlewide(state.skisaddlewide);
+  if(gen === "skisaddlenarr") return buildSkisaddlenarr(state.skisaddlenarr);
+  if(gen === "skisaddlelong") return buildSkisaddlelong(state.skisaddlelong);
+  if(gen === "skisaddleshort") return buildSkisaddleshort(state.skisaddleshort);
+  if(gen === "skiboltstd") return buildSkiboltstd(state.skiboltstd);
+  if(gen === "skiboltthick") return buildSkiboltthick(state.skiboltthick);
+  if(gen === "skiboltthin") return buildSkiboltthin(state.skiboltthin);
+  if(gen === "skiboltbig") return buildSkiboltbig(state.skiboltbig);
+  if(gen === "skiboltsmall") return buildSkiboltsmall(state.skiboltsmall);
+  if(gen === "handguardstd") return buildHandguardstd(state.handguardstd);
+  if(gen === "handguardtall") return buildHandguardtall(state.handguardtall);
+  if(gen === "handguardshort") return buildHandguardshort(state.handguardshort);
+  if(gen === "handguardwide") return buildHandguardwide(state.handguardwide);
+  if(gen === "handguardnarr") return buildHandguardnarr(state.handguardnarr);
   return buildBracket(state.bracket);
 }
 
@@ -28927,6 +30133,161 @@ function renderMeasurements(){
       items.push(li(kind === "tray" ? "Tray" : "Shelf", fmt(v.length) + " × " + fmt(v.width) + " mm"));
       items.push(li(kind === "tray" ? "Wall height" : "Front lip", fmt(v.wallHeight) + " mm"));
     }
+  } else if(gen === "skiskinstd"){
+    var v = state.skiskinstd;
+    items.push(li("Ski width", fmt(v.skiWidth) + " mm"));
+    items.push(li("Skin length", fmt(v.skinLength) + " mm"));
+    items.push(li("Bolt holes", fmt(v.boltHoles, 0) + " holes"));
+  } else if(gen === "skiskinwide"){
+    var v = state.skiskinwide;
+    items.push(li("Ski width", fmt(v.skiWidth) + " mm"));
+    items.push(li("Skin length", fmt(v.skinLength) + " mm"));
+    items.push(li("Bolt holes", fmt(v.boltHoles, 0) + " holes"));
+  } else if(gen === "skiskinnarr"){
+    var v = state.skiskinnarr;
+    items.push(li("Ski width", fmt(v.skiWidth) + " mm"));
+    items.push(li("Skin length", fmt(v.skinLength) + " mm"));
+    items.push(li("Bolt holes", fmt(v.boltHoles, 0) + " holes"));
+  } else if(gen === "skiskinmtn"){
+    var v = state.skiskinmtn;
+    items.push(li("Ski width", fmt(v.skiWidth) + " mm"));
+    items.push(li("Skin length", fmt(v.skinLength) + " mm"));
+    items.push(li("Bolt holes", fmt(v.boltHoles, 0) + " holes"));
+  } else if(gen === "skiskintrail"){
+    var v = state.skiskintrail;
+    items.push(li("Ski width", fmt(v.skiWidth) + " mm"));
+    items.push(li("Skin length", fmt(v.skinLength) + " mm"));
+    items.push(li("Bolt holes", fmt(v.boltHoles, 0) + " holes"));
+  } else if(gen === "skiloopstd"){
+    var v = state.skiloopstd;
+    items.push(li("Loop length", fmt(v.loopLength) + " mm"));
+    items.push(li("Loop wire diameter", "Ø " + fmt(v.wireDia) + " mm"));
+    items.push(li("Loop radius", fmt(v.hookRadius) + " mm"));
+    items.push(li("Limit", "Handle and tie point only — never tow by a printed loop"));
+  } else if(gen === "skilooptall"){
+    var v = state.skilooptall;
+    items.push(li("Loop length", fmt(v.loopLength) + " mm"));
+    items.push(li("Loop wire diameter", "Ø " + fmt(v.wireDia) + " mm"));
+    items.push(li("Loop radius", fmt(v.hookRadius) + " mm"));
+    items.push(li("Limit", "Handle and tie point only — never tow by a printed loop"));
+  } else if(gen === "skiloopshort"){
+    var v = state.skiloopshort;
+    items.push(li("Loop length", fmt(v.loopLength) + " mm"));
+    items.push(li("Loop wire diameter", "Ø " + fmt(v.wireDia) + " mm"));
+    items.push(li("Loop radius", fmt(v.hookRadius) + " mm"));
+    items.push(li("Limit", "Handle and tie point only — never tow by a printed loop"));
+  } else if(gen === "skiloophd"){
+    var v = state.skiloophd;
+    items.push(li("Loop length", fmt(v.loopLength) + " mm"));
+    items.push(li("Loop wire diameter", "Ø " + fmt(v.wireDia) + " mm"));
+    items.push(li("Loop radius", fmt(v.hookRadius) + " mm"));
+    items.push(li("Limit", "Handle and tie point only — never tow by a printed loop"));
+  } else if(gen === "skiloopwide"){
+    var v = state.skiloopwide;
+    items.push(li("Loop length", fmt(v.loopLength) + " mm"));
+    items.push(li("Loop wire diameter", "Ø " + fmt(v.wireDia) + " mm"));
+    items.push(li("Loop radius", fmt(v.hookRadius) + " mm"));
+    items.push(li("Limit", "Handle and tie point only — never tow by a printed loop"));
+  } else if(gen === "skitipstd"){
+    var v = state.skitipstd;
+    items.push(li("Tip width", fmt(v.tipWidth) + " mm"));
+    items.push(li("Tip length", fmt(v.tipLength) + " mm"));
+    items.push(li("Tip height", fmt(v.tipHeight) + " mm"));
+  } else if(gen === "skitipwide"){
+    var v = state.skitipwide;
+    items.push(li("Tip width", fmt(v.tipWidth) + " mm"));
+    items.push(li("Tip length", fmt(v.tipLength) + " mm"));
+    items.push(li("Tip height", fmt(v.tipHeight) + " mm"));
+  } else if(gen === "skitipnarr"){
+    var v = state.skitipnarr;
+    items.push(li("Tip width", fmt(v.tipWidth) + " mm"));
+    items.push(li("Tip length", fmt(v.tipLength) + " mm"));
+    items.push(li("Tip height", fmt(v.tipHeight) + " mm"));
+  } else if(gen === "skitiptall"){
+    var v = state.skitiptall;
+    items.push(li("Tip width", fmt(v.tipWidth) + " mm"));
+    items.push(li("Tip length", fmt(v.tipLength) + " mm"));
+    items.push(li("Tip height", fmt(v.tipHeight) + " mm"));
+  } else if(gen === "skitipshort"){
+    var v = state.skitipshort;
+    items.push(li("Tip width", fmt(v.tipWidth) + " mm"));
+    items.push(li("Tip length", fmt(v.tipLength) + " mm"));
+    items.push(li("Tip height", fmt(v.tipHeight) + " mm"));
+  } else if(gen === "skisaddlestd"){
+    var v = state.skisaddlestd;
+    items.push(li("Saddle width", fmt(v.saddleWidth) + " mm"));
+    items.push(li("Saddle length", fmt(v.saddleLength) + " mm"));
+    items.push(li("Bolt holes", fmt(v.boltHoles, 0) + " holes"));
+  } else if(gen === "skisaddlewide"){
+    var v = state.skisaddlewide;
+    items.push(li("Saddle width", fmt(v.saddleWidth) + " mm"));
+    items.push(li("Saddle length", fmt(v.saddleLength) + " mm"));
+    items.push(li("Bolt holes", fmt(v.boltHoles, 0) + " holes"));
+  } else if(gen === "skisaddlenarr"){
+    var v = state.skisaddlenarr;
+    items.push(li("Saddle width", fmt(v.saddleWidth) + " mm"));
+    items.push(li("Saddle length", fmt(v.saddleLength) + " mm"));
+    items.push(li("Bolt holes", fmt(v.boltHoles, 0) + " holes"));
+  } else if(gen === "skisaddlelong"){
+    var v = state.skisaddlelong;
+    items.push(li("Saddle width", fmt(v.saddleWidth) + " mm"));
+    items.push(li("Saddle length", fmt(v.saddleLength) + " mm"));
+    items.push(li("Bolt holes", fmt(v.boltHoles, 0) + " holes"));
+  } else if(gen === "skisaddleshort"){
+    var v = state.skisaddleshort;
+    items.push(li("Saddle width", fmt(v.saddleWidth) + " mm"));
+    items.push(li("Saddle length", fmt(v.saddleLength) + " mm"));
+    items.push(li("Bolt holes", fmt(v.boltHoles, 0) + " holes"));
+  } else if(gen === "skiboltstd"){
+    var v = state.skiboltstd;
+    items.push(li("Spacer outside diameter", "Ø " + fmt(v.spacerOuter) + " mm"));
+    items.push(li("Spacer inside diameter", "Ø " + fmt(v.spacerInner) + " mm"));
+    items.push(li("Spacer thickness", fmt(v.spacerThick) + " mm"));
+  } else if(gen === "skiboltthick"){
+    var v = state.skiboltthick;
+    items.push(li("Spacer outside diameter", "Ø " + fmt(v.spacerOuter) + " mm"));
+    items.push(li("Spacer inside diameter", "Ø " + fmt(v.spacerInner) + " mm"));
+    items.push(li("Spacer thickness", fmt(v.spacerThick) + " mm"));
+  } else if(gen === "skiboltthin"){
+    var v = state.skiboltthin;
+    items.push(li("Spacer outside diameter", "Ø " + fmt(v.spacerOuter) + " mm"));
+    items.push(li("Spacer inside diameter", "Ø " + fmt(v.spacerInner) + " mm"));
+    items.push(li("Spacer thickness", fmt(v.spacerThick) + " mm"));
+  } else if(gen === "skiboltbig"){
+    var v = state.skiboltbig;
+    items.push(li("Spacer outside diameter", "Ø " + fmt(v.spacerOuter) + " mm"));
+    items.push(li("Spacer inside diameter", "Ø " + fmt(v.spacerInner) + " mm"));
+    items.push(li("Spacer thickness", fmt(v.spacerThick) + " mm"));
+  } else if(gen === "skiboltsmall"){
+    var v = state.skiboltsmall;
+    items.push(li("Spacer outside diameter", "Ø " + fmt(v.spacerOuter) + " mm"));
+    items.push(li("Spacer inside diameter", "Ø " + fmt(v.spacerInner) + " mm"));
+    items.push(li("Spacer thickness", fmt(v.spacerThick) + " mm"));
+  } else if(gen === "handguardstd"){
+    var v = state.handguardstd;
+    items.push(li("Guard width", fmt(v.guardWidth) + " mm"));
+    items.push(li("Guard length", fmt(v.guardLength) + " mm"));
+    items.push(li("Guard height", fmt(v.guardHeight) + " mm"));
+  } else if(gen === "handguardtall"){
+    var v = state.handguardtall;
+    items.push(li("Guard width", fmt(v.guardWidth) + " mm"));
+    items.push(li("Guard length", fmt(v.guardLength) + " mm"));
+    items.push(li("Guard height", fmt(v.guardHeight) + " mm"));
+  } else if(gen === "handguardshort"){
+    var v = state.handguardshort;
+    items.push(li("Guard width", fmt(v.guardWidth) + " mm"));
+    items.push(li("Guard length", fmt(v.guardLength) + " mm"));
+    items.push(li("Guard height", fmt(v.guardHeight) + " mm"));
+  } else if(gen === "handguardwide"){
+    var v = state.handguardwide;
+    items.push(li("Guard width", fmt(v.guardWidth) + " mm"));
+    items.push(li("Guard length", fmt(v.guardLength) + " mm"));
+    items.push(li("Guard height", fmt(v.guardHeight) + " mm"));
+  } else if(gen === "handguardnarr"){
+    var v = state.handguardnarr;
+    items.push(li("Guard width", fmt(v.guardWidth) + " mm"));
+    items.push(li("Guard length", fmt(v.guardLength) + " mm"));
+    items.push(li("Guard height", fmt(v.guardHeight) + " mm"));
   } else {
     var b = state.bracket;
     items.push(li("Footprint", fmt(b.width) + " × " + fmt(b.depth) + " mm"));
@@ -30854,6 +32215,126 @@ function checkWall(){
   } else if(SNOW_MAKERS[gen]){
     minWall = SNOW_MAKERS[gen].kind === "hook" ? 5 : 4;
     detail = "thinnest modeled section is " + fmt(minWall) + " mm. This is a print check only; check fit and mounting for the intended light accessory";
+  } else if(gen === "skiskinstd"){
+    var w = state.skiskinstd;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (channel floor: 4 mm, rails: 12 mm wide, 11 mm tall)";
+  } else if(gen === "skiskinwide"){
+    var w = state.skiskinwide;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (channel floor: 4 mm, rails: 12 mm wide, 11 mm tall)";
+  } else if(gen === "skiskinnarr"){
+    var w = state.skiskinnarr;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (channel floor: 4 mm, rails: 12 mm wide, 11 mm tall)";
+  } else if(gen === "skiskinmtn"){
+    var w = state.skiskinmtn;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (channel floor: 4 mm, rails: 12 mm wide, 11 mm tall)";
+  } else if(gen === "skiskintrail"){
+    var w = state.skiskintrail;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (channel floor: 4 mm, rails: 12 mm wide, 11 mm tall)";
+  } else if(gen === "skiloopstd"){
+    var w = state.skiloopstd;
+    minWall = 8;
+    detail = "thinnest section is 8 mm (loop wire: 8 to 16 mm across, shanks the same). Note: this check is about printing only — handle and tie point only — never tow by a printed loop";
+  } else if(gen === "skilooptall"){
+    var w = state.skilooptall;
+    minWall = 8;
+    detail = "thinnest section is 8 mm (loop wire: 8 to 16 mm across, shanks the same). Note: this check is about printing only — handle and tie point only — never tow by a printed loop";
+  } else if(gen === "skiloopshort"){
+    var w = state.skiloopshort;
+    minWall = 8;
+    detail = "thinnest section is 8 mm (loop wire: 8 to 16 mm across, shanks the same). Note: this check is about printing only — handle and tie point only — never tow by a printed loop";
+  } else if(gen === "skiloophd"){
+    var w = state.skiloophd;
+    minWall = 8;
+    detail = "thinnest section is 8 mm (loop wire: 8 to 16 mm across, shanks the same). Note: this check is about printing only — handle and tie point only — never tow by a printed loop";
+  } else if(gen === "skiloopwide"){
+    var w = state.skiloopwide;
+    minWall = 8;
+    detail = "thinnest section is 8 mm (loop wire: 8 to 16 mm across, shanks the same). Note: this check is about printing only — handle and tie point only — never tow by a printed loop";
+  } else if(gen === "skitipstd"){
+    var w = state.skitipstd;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (walls and top: 4 mm)";
+  } else if(gen === "skitipwide"){
+    var w = state.skitipwide;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (walls and top: 4 mm)";
+  } else if(gen === "skitipnarr"){
+    var w = state.skitipnarr;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (walls and top: 4 mm)";
+  } else if(gen === "skitiptall"){
+    var w = state.skitiptall;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (walls and top: 4 mm)";
+  } else if(gen === "skitipshort"){
+    var w = state.skitipshort;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (walls and top: 4 mm)";
+  } else if(gen === "skisaddlestd"){
+    var w = state.skisaddlestd;
+    minWall = 5;
+    detail = "thinnest section is 5 mm (plate: 5 mm)";
+  } else if(gen === "skisaddlewide"){
+    var w = state.skisaddlewide;
+    minWall = 5;
+    detail = "thinnest section is 5 mm (plate: 5 mm)";
+  } else if(gen === "skisaddlenarr"){
+    var w = state.skisaddlenarr;
+    minWall = 5;
+    detail = "thinnest section is 5 mm (plate: 5 mm)";
+  } else if(gen === "skisaddlelong"){
+    var w = state.skisaddlelong;
+    minWall = 5;
+    detail = "thinnest section is 5 mm (plate: 5 mm)";
+  } else if(gen === "skisaddleshort"){
+    var w = state.skisaddleshort;
+    minWall = 5;
+    detail = "thinnest section is 5 mm (plate: 5 mm)";
+  } else if(gen === "skiboltstd"){
+    var w = state.skiboltstd;
+    minWall = 3;
+    detail = "thinnest section is 3 mm (ring wall: outside minus inside, at least 4 mm; thickness 3 to 15 mm)";
+  } else if(gen === "skiboltthick"){
+    var w = state.skiboltthick;
+    minWall = 3;
+    detail = "thinnest section is 3 mm (ring wall: outside minus inside, at least 4 mm; thickness 3 to 15 mm)";
+  } else if(gen === "skiboltthin"){
+    var w = state.skiboltthin;
+    minWall = 3;
+    detail = "thinnest section is 3 mm (ring wall: outside minus inside, at least 4 mm; thickness 3 to 15 mm)";
+  } else if(gen === "skiboltbig"){
+    var w = state.skiboltbig;
+    minWall = 3;
+    detail = "thinnest section is 3 mm (ring wall: outside minus inside, at least 4 mm; thickness 3 to 15 mm)";
+  } else if(gen === "skiboltsmall"){
+    var w = state.skiboltsmall;
+    minWall = 3;
+    detail = "thinnest section is 3 mm (ring wall: outside minus inside, at least 4 mm; thickness 3 to 15 mm)";
+  } else if(gen === "handguardstd"){
+    var w = state.handguardstd;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (walls and top: 4 mm)";
+  } else if(gen === "handguardtall"){
+    var w = state.handguardtall;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (walls and top: 4 mm)";
+  } else if(gen === "handguardshort"){
+    var w = state.handguardshort;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (walls and top: 4 mm)";
+  } else if(gen === "handguardwide"){
+    var w = state.handguardwide;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (walls and top: 4 mm)";
+  } else if(gen === "handguardnarr"){
+    var w = state.handguardnarr;
+    minWall = 4;
+    detail = "thinnest section is 4 mm (walls and top: 4 mm)";
   } else {
     var b = state.bracket;
     var spacingUsed = current.extra.spacing !== undefined ? current.extra.spacing : b.spacing;
@@ -33320,6 +34801,126 @@ function fileName(){
     var snowValues = state[gen];
     return gen + "-" + Object.keys(snowValues).map(function(key){ return key + snowValues[key]; }).join("-") + ".stl";
   }
+  if(gen === "skiskinstd"){
+    var v = state.skiskinstd;
+    return "snowmobile-ski-skin-" + "W" + v.skiWidth + "L" + v.skinLength + ".stl";
+  }
+  if(gen === "skiskinwide"){
+    var v = state.skiskinwide;
+    return "snowmobile-ski-skin-" + "W" + v.skiWidth + "L" + v.skinLength + ".stl";
+  }
+  if(gen === "skiskinnarr"){
+    var v = state.skiskinnarr;
+    return "snowmobile-ski-skin-" + "W" + v.skiWidth + "L" + v.skinLength + ".stl";
+  }
+  if(gen === "skiskinmtn"){
+    var v = state.skiskinmtn;
+    return "snowmobile-ski-skin-" + "W" + v.skiWidth + "L" + v.skinLength + ".stl";
+  }
+  if(gen === "skiskintrail"){
+    var v = state.skiskintrail;
+    return "snowmobile-ski-skin-" + "W" + v.skiWidth + "L" + v.skinLength + ".stl";
+  }
+  if(gen === "skiloopstd"){
+    var v = state.skiloopstd;
+    return "snowmobile-ski-loop-" + "L" + v.loopLength + "R" + v.hookRadius + ".stl";
+  }
+  if(gen === "skilooptall"){
+    var v = state.skilooptall;
+    return "snowmobile-ski-loop-" + "L" + v.loopLength + "R" + v.hookRadius + ".stl";
+  }
+  if(gen === "skiloopshort"){
+    var v = state.skiloopshort;
+    return "snowmobile-ski-loop-" + "L" + v.loopLength + "R" + v.hookRadius + ".stl";
+  }
+  if(gen === "skiloophd"){
+    var v = state.skiloophd;
+    return "snowmobile-ski-loop-" + "L" + v.loopLength + "R" + v.hookRadius + ".stl";
+  }
+  if(gen === "skiloopwide"){
+    var v = state.skiloopwide;
+    return "snowmobile-ski-loop-" + "L" + v.loopLength + "R" + v.hookRadius + ".stl";
+  }
+  if(gen === "skitipstd"){
+    var v = state.skitipstd;
+    return "snowmobile-ski-tip-cap-" + "W" + v.tipWidth + "L" + v.tipLength + ".stl";
+  }
+  if(gen === "skitipwide"){
+    var v = state.skitipwide;
+    return "snowmobile-ski-tip-cap-" + "W" + v.tipWidth + "L" + v.tipLength + ".stl";
+  }
+  if(gen === "skitipnarr"){
+    var v = state.skitipnarr;
+    return "snowmobile-ski-tip-cap-" + "W" + v.tipWidth + "L" + v.tipLength + ".stl";
+  }
+  if(gen === "skitiptall"){
+    var v = state.skitiptall;
+    return "snowmobile-ski-tip-cap-" + "W" + v.tipWidth + "L" + v.tipLength + ".stl";
+  }
+  if(gen === "skitipshort"){
+    var v = state.skitipshort;
+    return "snowmobile-ski-tip-cap-" + "W" + v.tipWidth + "L" + v.tipLength + ".stl";
+  }
+  if(gen === "skisaddlestd"){
+    var v = state.skisaddlestd;
+    return "snowmobile-ski-saddle-shim-" + "W" + v.saddleWidth + "L" + v.saddleLength + ".stl";
+  }
+  if(gen === "skisaddlewide"){
+    var v = state.skisaddlewide;
+    return "snowmobile-ski-saddle-shim-" + "W" + v.saddleWidth + "L" + v.saddleLength + ".stl";
+  }
+  if(gen === "skisaddlenarr"){
+    var v = state.skisaddlenarr;
+    return "snowmobile-ski-saddle-shim-" + "W" + v.saddleWidth + "L" + v.saddleLength + ".stl";
+  }
+  if(gen === "skisaddlelong"){
+    var v = state.skisaddlelong;
+    return "snowmobile-ski-saddle-shim-" + "W" + v.saddleWidth + "L" + v.saddleLength + ".stl";
+  }
+  if(gen === "skisaddleshort"){
+    var v = state.skisaddleshort;
+    return "snowmobile-ski-saddle-shim-" + "W" + v.saddleWidth + "L" + v.saddleLength + ".stl";
+  }
+  if(gen === "skiboltstd"){
+    var v = state.skiboltstd;
+    return "snowmobile-ski-bolt-spacer-" + "OD" + v.spacerOuter + "ID" + v.spacerInner + ".stl";
+  }
+  if(gen === "skiboltthick"){
+    var v = state.skiboltthick;
+    return "snowmobile-ski-bolt-spacer-" + "OD" + v.spacerOuter + "ID" + v.spacerInner + ".stl";
+  }
+  if(gen === "skiboltthin"){
+    var v = state.skiboltthin;
+    return "snowmobile-ski-bolt-spacer-" + "OD" + v.spacerOuter + "ID" + v.spacerInner + ".stl";
+  }
+  if(gen === "skiboltbig"){
+    var v = state.skiboltbig;
+    return "snowmobile-ski-bolt-spacer-" + "OD" + v.spacerOuter + "ID" + v.spacerInner + ".stl";
+  }
+  if(gen === "skiboltsmall"){
+    var v = state.skiboltsmall;
+    return "snowmobile-ski-bolt-spacer-" + "OD" + v.spacerOuter + "ID" + v.spacerInner + ".stl";
+  }
+  if(gen === "handguardstd"){
+    var v = state.handguardstd;
+    return "snowmobile-handguard-" + "W" + v.guardWidth + "L" + v.guardLength + ".stl";
+  }
+  if(gen === "handguardtall"){
+    var v = state.handguardtall;
+    return "snowmobile-handguard-" + "W" + v.guardWidth + "L" + v.guardLength + ".stl";
+  }
+  if(gen === "handguardshort"){
+    var v = state.handguardshort;
+    return "snowmobile-handguard-" + "W" + v.guardWidth + "L" + v.guardLength + ".stl";
+  }
+  if(gen === "handguardwide"){
+    var v = state.handguardwide;
+    return "snowmobile-handguard-" + "W" + v.guardWidth + "L" + v.guardLength + ".stl";
+  }
+  if(gen === "handguardnarr"){
+    var v = state.handguardnarr;
+    return "snowmobile-handguard-" + "W" + v.guardWidth + "L" + v.guardLength + ".stl";
+  }
   var b = state.bracket;
   return "tool-bracket-" + b.width + "x" + b.height + "-T" + b.thick + ".stl";
 }
@@ -33807,7 +35408,8 @@ setTimeout(resize, 60);
     ["trailer", "Trailer / RV / Boat"],
     ["electrical", "Electrical & Power"],
     ["snowmobile", "Snowmobile"],
-    ["storage", "Storage & Organization"]
+    ["storage", "Storage & Organization"],
+    ["atv", "ATVs"]
   ];
   var MAKER_CATS = {
     reducer:"workshop", adapter:"automotive", bracket:"workshop", hose:"workshop",
@@ -34169,7 +35771,37 @@ setTimeout(resize, 60);
     tripodholder:"home",
     snowwindclip:"snowmobile", snowvisorcord:"snowmobile", snowstrapkeeper:"snowmobile", snowwireguide:"snowmobile", snowtetherpark:"snowmobile", snowbelthook:"snowmobile", snowbungeepark:"snowmobile", snowglovehook:"snowmobile", snowtooltray:"snowmobile", snowcardtray:"snowmobile", snowoiltray:"snowmobile", snowgoggleshelf:"snowmobile", snowvisorshelf:"snowmobile", snowwarmershelf:"snowmobile", snowbagspacer:"snowmobile",
     snowkeyhook:"snowmobile", snowcoverhook:"snowmobile", snowhelmethook:"snowmobile", snowpackhook:"snowmobile", snowropeguide:"snowmobile", snowwhipclip:"snowmobile", snowflagclip:"snowmobile", snowplugtray:"snowmobile", snowfusetray:"snowmobile", snowboottray:"snowmobile", snowhelmetshelf:"snowmobile", snowgearshelf:"snowmobile", snowstandblock:"snowmobile", snowchockblock:"snowmobile", snowrampblock:"snowmobile",
-    ringlight:"home"
+    ringlight:"home",
+    skiskinstd:"snowmobile",
+    skiskinwide:"snowmobile",
+    skiskinnarr:"snowmobile",
+    skiskinmtn:"snowmobile",
+    skiskintrail:"snowmobile",
+    skiloopstd:"snowmobile",
+    skilooptall:"snowmobile",
+    skiloopshort:"snowmobile",
+    skiloophd:"snowmobile",
+    skiloopwide:"snowmobile",
+    skitipstd:"snowmobile",
+    skitipwide:"snowmobile",
+    skitipnarr:"snowmobile",
+    skitiptall:"snowmobile",
+    skitipshort:"snowmobile",
+    skisaddlestd:"snowmobile",
+    skisaddlewide:"snowmobile",
+    skisaddlenarr:"snowmobile",
+    skisaddlelong:"snowmobile",
+    skisaddleshort:"snowmobile",
+    skiboltstd:"snowmobile",
+    skiboltthick:"snowmobile",
+    skiboltthin:"snowmobile",
+    skiboltbig:"snowmobile",
+    skiboltsmall:"snowmobile",
+    handguardstd:"snowmobile",
+    handguardtall:"snowmobile",
+    handguardshort:"snowmobile",
+    handguardwide:"snowmobile",
+    handguardnarr:"snowmobile",
   };
 
   /* Automotive systems (RockAuto-style drill-down): every automotive
