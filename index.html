@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <title>FabCAD — Custom 3D Print Parts, Made to Your Size</title>
     <style>
       :root{
@@ -27704,7 +27705,11 @@
             <h3>Unlock the STL download</h3>
             <p class="pw-sub">Pay through Stripe — $5 for a single STL export, or $19/month for unlimited exports. The download unlocks only after Stripe confirms your payment.</p>
             <div class="pay-signin">
-              <button class="pay-btn" type="button" disabled>Sign in with Google — not set up yet</button>
+              <div id="googleSignInBtn"></div>
+              <div id="signedInBar" style="display:none">
+                <span id="signedInText"></span>
+                <button class="pay-btn" id="signOutBtn" type="button">Sign out</button>
+              </div>
             </div>
             <div class="pay-options">
               <div class="pay-option">
@@ -27723,12 +27728,12 @@
             <p class="paywall-status" id="paywallStatus" aria-live="polite"></p>
             <a class="pay-btn" id="saveLink" hidden></a>
             <p class="save-hint" id="saveHint" aria-live="polite"></p>
-            <p class="paywall-note">Stripe checkout is live. After you pay, Stripe sends you back here and the download unlocks — $5 gives you one download, the $19/month pass unlocks unlimited downloads. Google sign-in is not set up yet. Keep your Stripe receipt; it is your proof of purchase.</p>
+            <p class="paywall-note">Stripe checkout is live. After you pay, Stripe sends you back here and the download unlocks — $5 gives you one download, the $19/month pass unlocks unlimited downloads. Signing in with Google is optional — it only shows your account on this device; paying is what unlocks downloads. Keep your Stripe receipt; it is your proof of purchase.</p>
           </div>
           <div class="card step-note">
             <h3>What about STEP files?</h3>
             <p>Some machine shops ask for a STEP file instead of an STL file. This page cannot make a real STEP file yet — faking one would give you a broken file, so it is not offered.</p>
-            <p>Making a real STEP file takes a separate program running on a server computer, which is not set up yet. The paid export above is STL only — the file home 3D printers use.</p>
+            <p>Making a real STEP file takes a separate program running on a server computer, which is not built yet. The paid export above is STL only — the file home 3D printers use.</p>
           </div>
         </div>
       </div>
@@ -27983,7 +27988,7 @@
         <div class="sell-grid">
           <div class="sell-card">
             <h3>Sign in with Google, pay with Stripe</h3>
-            <div class="payout-warn"><strong>Payments are live.</strong> Stripe checkout is live — the $5 single export and the $19/month pass are real products with real payment links. Google sign-in is not set up yet. The download unlocks when Stripe sends you back here after payment — $5 for one download, $19/month for the unlimited pass.</div>
+            <div class="payout-warn"><strong>Payments are live.</strong> Stripe checkout is live — the $5 single export and the $19/month pass are real products with real payment links. You can sign in with Google in the paywall above — it is optional and only shows your account on this device; paying is what unlocks downloads. The download unlocks when Stripe sends you back here after payment — $5 for one download, $19/month for the unlimited pass.</div>
             <p>The flow: <strong>1)</strong> you pay through Stripe — $5 for a single STL export, or $19/month for the unlimited pass; <strong>2)</strong> Stripe confirms the payment and emails your receipt; <strong>3)</strong> Stripe sends you back here and the download unlocks.</p>
             <p>This page never takes card details — Stripe handles the payment and the receipt. The unlock happens when Stripe sends you back here after a completed payment. A fully verified unlock — one that checks the payment with Stripe on a server — still needs a backend and sign-in, which are not built yet, so this is a simple unlock for now.</p>
           </div>
@@ -49564,6 +49569,64 @@ function setUnlock(u){
   } catch(e){}
   refreshDownloadButton();
 }
+/* Google sign-in (Google Identity Services). Signing in is optional:
+   it only shows your account on this device. Identity is client-side
+   only — the name and email from the Google ID token are stored in
+   localStorage in the visitor's own browser and are never sent to or
+   checked by a server (this page has no backend), so it is NOT
+   server-verified and signing in by itself unlocks nothing. Paying
+   through Stripe is what unlocks downloads — see getUnlock above. */
+var USER_KEY = "fabcad_user_v1";
+var GOOGLE_CLIENT_ID = "418775148477-2am8cd3t031cr76kg6s3q5jg2nkt2jcl.apps.googleusercontent.com";
+function getSignedInUser(){
+  try {
+    var u = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+    if(u && typeof u.email === "string" && u.email) return u;
+  } catch(e){}
+  return null;
+}
+function handleGoogleCredential(response){
+  try {
+    var parts = (response && response.credential ? String(response.credential) : "").split(".");
+    if(parts.length !== 3) return;
+    var b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    while(b64.length % 4) b64 += "=";
+    var payload = JSON.parse(decodeURIComponent(escape(window.atob(b64))));
+    if(!payload || !payload.email) return;
+    localStorage.setItem(USER_KEY, JSON.stringify({ name: payload.name || "", email: payload.email }));
+  } catch(e){ return; }
+  refreshSignInUI();
+}
+function refreshSignInUI(){
+  var btnWrap = document.getElementById("googleSignInBtn");
+  var bar = document.getElementById("signedInBar");
+  var text = document.getElementById("signedInText");
+  var u = getSignedInUser();
+  if(u){
+    if(btnWrap) btnWrap.style.display = "none";
+    if(text) text.textContent = "Signed in as " + (u.name ? u.name + " (" + u.email + ")" : u.email);
+    if(bar) bar.style.display = "";
+  } else {
+    if(bar) bar.style.display = "none";
+    if(btnWrap){
+      btnWrap.style.display = "";
+      if(window.google && google.accounts && google.accounts.id){
+        google.accounts.id.renderButton(btnWrap, { theme: "outline", size: "large" });
+      }
+    }
+  }
+}
+function initGoogleSignIn(){
+  if(!(window.google && google.accounts && google.accounts.id)){
+    // The GIS script loads async; retry for up to about 3 seconds.
+    if(initGoogleSignIn.tries === undefined) initGoogleSignIn.tries = 0;
+    initGoogleSignIn.tries += 1;
+    if(initGoogleSignIn.tries <= 10) setTimeout(initGoogleSignIn, 300);
+    return;
+  }
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential });
+  refreshSignInUI();
+}
 function refreshDownloadButton(){
   var btn = document.getElementById("btnStl");
   if(!btn) return;
@@ -49760,7 +49823,7 @@ function exportSTL(){
     // Locked: run the free checks and point at the pay options.
     runValidation("Last run: just now, on the dimensions above — the checks are free. " + new Date().toLocaleTimeString("en-CA") + ".");
     if(status){
-      status.innerHTML = "<strong>Download locked.</strong> Pay through Stripe below to unlock this STL — $5 for a single file or $19/month for unlimited exports. Google sign-in is not set up yet, so no file was made. The preview, measurements, print notes, and checks above stay free.";
+      status.innerHTML = "<strong>Download locked.</strong> Pay through Stripe below to unlock this STL — $5 for a single file or $19/month for unlimited exports. No file was made — signing in with Google is optional and does not unlock downloads; paying does. The preview, measurements, print notes, and checks above stay free.";
     }
     var wall = document.getElementById("paywall");
     if(wall) wall.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -53497,6 +53560,16 @@ function fileName(){
 document.getElementById("btnStl").addEventListener("click", exportSTL);
 refreshDownloadButton();
 applyPaidReturn();
+refreshSignInUI();
+initGoogleSignIn();
+var signOutBtn = document.getElementById("signOutBtn");
+if(signOutBtn) signOutBtn.addEventListener("click", function(){
+  try { localStorage.removeItem(USER_KEY); } catch(e){}
+  if(window.google && google.accounts && google.accounts.id && google.accounts.id.disableAutoSelect){
+    google.accounts.id.disableAutoSelect();
+  }
+  refreshSignInUI();
+});
 
 /* ---------------- Controls wiring ---------------- */
 function syncPanel(gen){
